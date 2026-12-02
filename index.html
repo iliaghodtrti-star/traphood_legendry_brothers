@@ -234,15 +234,75 @@ const formMessage = document.getElementById('formMessage');
 const showMessage = (el, message, kind='') => { el.textContent=message; el.className='status-msg show '+kind; };
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!supabaseClient) { showMessage(formMessage,'فرم هنوز به دیتابیس متصل نشده است. ابتدا راهنمای README-SETUP-FA.md را انجام دهید.','error'); return; }
-  const submit=document.getElementById('submitApplication'); submit.disabled=true;
-  const data={applicant_name:document.getElementById('appName').value.trim(),age:Number(document.getElementById('appAge').value),game_name:document.getElementById('gameName').value.trim(),irp_knowledge:document.getElementById('irpKnowledge').value,telegram_id:document.getElementById('telegramId').value.trim().replace(/^@/,'')};
-  const {error}=await supabaseClient.from('membership_applications').insert(data);
-  submit.disabled=false;
-  if(error){showMessage(formMessage,'ارسال درخواست انجام نشد. تنظیمات دیتابیس را بررسی کنید.','error');}
-  else {form.reset();showMessage(formMessage,'درخواست شما با موفقیت ثبت شد. رکورد یک‌دقیقه‌ای را هم در تلگرام ارسال کنید.','success');}
+
+  if (!supabaseClient) {
+    showMessage(formMessage, 'اتصال دیتابیس برقرار نیست.', 'error');
+    return;
+  }
+
+  const submit = document.getElementById('submitApplication');
+  submit.disabled = true;
+
+  const data = {
+    p_applicant_name: document.getElementById('appName').value.trim(),
+    p_age: Number(document.getElementById('appAge').value),
+    p_game_name: document.getElementById('gameName').value.trim(),
+    p_irp_knowledge: document.getElementById('irpKnowledge').value,
+    p_telegram_id: document.getElementById('telegramId').value.trim().replace(/^@/, '')
+  };
+
+  const { data: trackingCode, error } = await supabaseClient.rpc(
+    'submit_membership_application',
+    data
+  );
+
+  submit.disabled = false;
+
+  if (error) {
+    showMessage(formMessage, 'ارسال درخواست انجام نشد. دوباره تلاش کنید.', 'error');
+  } else {
+    form.reset();
+    showMessage(
+      formMessage,
+      'درخواست ثبت شد. کد پیگیری شما: ' + trackingCode +
+      ' — این کد را نگه دارید و با کسی به اشتراک نگذارید. رکورد یک‌دقیقه‌ای را هم در تلگرام ارسال کنید.',
+      'success'
+    );
+  }
 });
-const loginForm=document.getElementById('hostLoginForm');
+const trackingForm = document.getElementById('trackingForm');
+const trackingMessage = document.getElementById('trackingMessage');
+
+trackingForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!supabaseClient) {
+    showMessage(trackingMessage, 'اتصال دیتابیس برقرار نیست.', 'error');
+    return;
+  }
+
+  const code = document.getElementById('trackingCode').value.trim();
+
+  const { data, error } = await supabaseClient.rpc('check_application_status', {
+    p_tracking_code: code
+  });
+
+  if (error || !data || data.length === 0) {
+    showMessage(trackingMessage, 'کد پیگیری معتبر نیست یا درخواستی پیدا نشد.', 'error');
+    return;
+  }
+
+  const status = data[0].status;
+
+  const statusText = status === 'accepted'
+    ? 'درخواست شما تأیید شده است.'
+    : status === 'rejected'
+      ? 'درخواست شما رد شده است.'
+      : 'درخواست شما هنوز در انتظار بررسی است.';
+
+  showMessage(trackingMessage, statusText, 'success');
+});
+  const loginForm=document.getElementById('hostLoginForm');
 const loginMessage=document.getElementById('loginMessage');
 const hostLoginArea=document.getElementById('hostLoginArea');
 const hostDashboard=document.getElementById('hostDashboard');
