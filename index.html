@@ -264,8 +264,9 @@ form.addEventListener('submit', async (event) => {
     p_game_name: document.getElementById('gameName').value.trim(),
     p_irp_knowledge: document.getElementById('irpKnowledge').value,
     p_telegram_id: document.getElementById('telegramId').value.trim().replace(/^@/, '')
-  };
-
+  
+p_phone_number: document.getElementById('phoneNumber').value.trim()
+};
   const { data: trackingCode, error } = await supabaseClient.rpc(
     'submit_membership_application',
     data
