@@ -143,6 +143,19 @@ footer{text-align:center;color:#686873;font:600 9px "Orbitron",sans-serif;letter
           <div class="field"><label for="gameName">Name in game:</label><input id="gameName" name="gameName" maxlength="40" required placeholder="Your SAMP nickname"></div>
           <div class="field"><label for="irpKnowledge">بلد بودن قوانین گتو [IRP]</label><select id="irpKnowledge" name="irp" required><option value="" disabled selected>انتخاب کنید</option><option value="yes">بله، بلدم</option><option value="somewhat">تا حدودی بلدم</option><option value="no">خیر، هنوز بلد نیستم</option></select></div>
           <div class="field full"><label for="telegramId">Telegram Id:</label><input id="telegramId" name="telegram" maxlength="64" required placeholder="@Username"></div>
+        <div class="field full">
+  <label for="phoneNumber">Phone Number (+98):</label>
+  <input
+    id="phoneNumber"
+    name="phoneNumber"
+    type="tel"
+    placeholder="9121234567"
+    inputmode="numeric"
+    pattern="[0-9]{10}"
+    maxlength="10"
+    required
+  >
+        </div>
         </div>
         <div class="form-actions"><button class="action-btn" id="submitApplication" type="submit">SUBMIT APPLICATION</button></div>
         <div id="formMessage" class="status-msg" role="status" aria-live="polite"></div>
