@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
+<title>TRAPHOOD — Legendary Brothers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080b;--panel:#111116;--red:#f3293d;--red2:#a80e24;--muted:#a5a5b1;--line:rgba(243,41,61,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#3b0b16 0%,transparent 42%),var(--bg);color:#f5f5f7;font-family:"Barlow Condensed",sans-serif;padding-bottom:94px}
+header{position:relative;overflow:hidden;text-align:center;padding:35px 18px 30px;border-bottom:1px solid var(--line);background:linear-gradient(130deg,rgba(95,5,20,.48),rgba(8,8,11,.9) 60%)}
+header:before,header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(243,41,61,.13);transform:rotate(45deg);pointer-events:none}
+header:before{left:-150px;top:-150px}header:after{right:-150px;bottom:-170px}
+.logo{font:900 clamp(32px,8vw,62px)/1 "Orbitron",sans-serif;letter-spacing:.13em;color:#fff;text-shadow:0 0 22px rgba(243,41,61,.45)}
+.logo span{color:var(--red)}
+.tagline{margin-top:12px;color:#c5aeb2;font:600 10px "Orbitron",sans-serif;letter-spacing:.42em}
+main{max-width:980px;margin:auto;padding:0 18px}
+.page{display:none;animation:enter .35s ease}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:390px;display:grid;place-items:center;text-align:center;padding:55px 15px}
+.hero-inner{max-width:700px}
+.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#ff8995;font:700 10px "Orbitron",sans-serif;letter-spacing:.2em;background:rgba(243,41,61,.07)}
+.hero h1{font:900 clamp(27px,6vw,48px)/1.2 "Orbitron",sans-serif;letter-spacing:.04em;margin:23px 0 15px}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:clamp(20px,4vw,27px);color:#d7d4d8}
+.creator{display:inline-block;margin-top:12px;color:#ff5365;font:700 clamp(13px,2.7vw,17px) "Orbitron",sans-serif;letter-spacing:.07em}
+.section-head{padding:35px 0 22px}
+.kicker{color:#ff7180;font:700 10px "Orbitron",sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.section-head h2{font:800 clamp(25px,5vw,36px) "Orbitron",sans-serif;margin-top:9px}
+.section-head h2:after{content:"";display:block;width:58px;height:3px;background:var(--red);margin-top:13px;box-shadow:0 0 15px var(--red)}
+.cards{display:grid;gap:17px;padding-bottom:35px}
+.card{background:linear-gradient(145deg,rgba(26,26,34,.97),rgba(13,13,18,.98));border:1px solid rgba(255,255,255,.07);border-radius:15px;overflow:hidden;box-shadow:0 14px 35px rgba(0,0,0,.24)}
+.card-top{height:4px;background:linear-gradient(90deg,var(--red2),#ff6675,transparent)}
+.card-body{padding:20px}
+.card h3{font:700 clamp(16px,3vw,20px) "Orbitron",sans-serif;color:#fff;letter-spacing:.02em;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:9px}
+.pill{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid rgba(243,41,61,.25);border-radius:7px;background:rgba(243,41,61,.07);color:#e7cbd0;font-size:15px;font-weight:600}
+.video-wrap{background:#050507;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#050507}
+.video-caption{padding:16px 18px 19px;font-size:19px;font-weight:700;letter-spacing:.02em}
+.video-caption strong{color:#ff5265}
+.roster-group{margin-bottom:20px}
+.group-title{font:700 16px "Orbitron",sans-serif;color:#ff6474;letter-spacing:.12em;margin:0 0 12px}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.player{display:flex;align-items:center;gap:11px;padding:13px 14px;background:linear-gradient(120deg,#1b1b23,#111116);border:1px solid rgba(243,41,61,.17);border-radius:10px;color:#f1edf0;font-size:18px;font-weight:700}
+.player .rank{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:7px;background:rgba(243,41,61,.13);color:#ff7180;font:700 11px "Orbitron",sans-serif}
+.note{color:var(--muted);font-size:17px;line-height:1.5}
+.bottom-nav{position:fixed;z-index:20;left:50%;bottom:14px;transform:translateX(-50%);width:min(700px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px;background:rgba(17,17,23,.94);border:1px solid rgba(243,41,61,.28);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.6);backdrop-filter:blur(16px)}
+.nav-btn{border:0;background:transparent;color:#92929e;padding:10px 4px 8px;border-radius:10px;cursor:pointer;font:600 11px "Orbitron",sans-serif;letter-spacing:.02em;transition:.2s}
+.nav-btn .ico{display:block;font-size:19px;margin-bottom:5px}
+.nav-btn.active{background:rgba(243,41,61,.13);color:#ff6575;box-shadow:inset 0 0 0 1px rgba(243,41,61,.17)}
+footer{text-align:center;color:#686873;font:600 9px "Orbitron",sans-serif;letter-spacing:.2em;padding:26px 10px 15px}
+@media(min-width:700px){.hero{min-height:470px}.roster{grid-template-columns:repeat(2,1fr)}}
+
+/* Invite forum + host panel */
+.form-grid{display:grid;grid-template-columns:1fr;gap:14px}.field{display:grid;gap:7px}.field label{font:700 12px "Orbitron",sans-serif;letter-spacing:.04em;color:#ff8792}.field input,.field select{width:100%;padding:13px 14px;border:1px solid rgba(243,41,61,.28);border-radius:9px;background:#09090e;color:#f5f5f7;font:600 17px "Barlow Condensed",sans-serif;outline:none}.field input:focus,.field select:focus{border-color:#ff5265;box-shadow:0 0 0 3px rgba(243,41,61,.12)}.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action-btn{border:1px solid rgba(243,41,61,.4);border-radius:9px;padding:12px 18px;background:linear-gradient(120deg,#a80e24,#ed293d);color:white;font:700 12px "Orbitron",sans-serif;cursor:pointer}.action-btn.secondary{background:#17171e;color:#ff8b96}.action-btn:disabled{opacity:.55;cursor:wait}.helper{color:#aaaab5;font-size:16px;line-height:1.55}.telegram-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.telegram-list a{color:#ff8792;text-decoration:none;border:1px solid rgba(243,41,61,.28);border-radius:8px;padding:9px 12px;background:rgba(243,41,61,.07);font-weight:700}.status-msg{margin-top:13px;padding:11px 13px;border-radius:8px;background:#17171e;color:#ddd;font-size:16px;display:none}.status-msg.show{display:block}.status-msg.error{border:1px solid #a80e24;color:#ff9aa4}.status-msg.success{border:1px solid #247a4a;color:#a8efc3}.host-box{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}.host-box h3{margin-bottom:12px}.host-login{display:grid;gap:10px;max-width:440px}.host-login input{width:100%;padding:12px;border:1px solid rgba(243,41,61,.28);border-radius:8px;background:#09090e;color:#fff}.application{padding:15px;margin:12px 0;border:1px solid rgba(243,41,61,.2);border-radius:10px;background:#0d0d13}.application-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.application p{margin:5px 0;color:#ddd;font-size:16px}.app-status{font:700 10px "Orbitron",sans-serif;color:#ff9aa4}.app-actions{display:flex;gap:8px;margin-top:12px}.app-actions button{padding:8px 12px;border-radius:7px;border:0;color:white;font-weight:700;cursor:pointer}.accept-btn{background:#176b3a}.reject-btn{background:#9e1d2b}.logout-btn{margin:8px 0 12px;background:#24242d;border:1px solid #555;color:#eee;padding:8px 12px;border-radius:7px;cursor:pointer}.tiny-note{font-size:13px;color:#92929e;line-height:1.5;margin-top:12px}
+@media(min-width:650px){.form-grid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TRAP<span>HOOD</span></div>
+  <div class="tagline">LEGENDARY BROTHERS</div>
+</header>
+<main>
+  <section class="page active" id="home">
+    <div class="hero"><div class="hero-inner">
+      <span class="eyebrow">OFFICIAL FAMILY WEBSITE</span>
+      <h1>TRAPHOOD <span>LEGENDARY</span><br>BROTHERS</h1>
+      <p>Family Created By</p><div class="creator">MmD ~Sadra</div>
+    </div></div>
+  </section>
+
+  <section class="page" id="leadership">
+    <div class="section-head"><div class="kicker">The people behind the family</div><h2>LEADERSHIP</h2></div>
+    <div class="cards">
+      <article class="card"><div class="card-top"></div><div class="card-body">
+        <h3>Afshan_Traphood</h3><div class="meta"><span class="pill">Start: (18)</span><span class="pill">End: [34]</span><span class="pill">Vagos</span></div>
+      </div></article>
+      <article class="card"><div class="card-top"></div><div class="card-body">
+        <h3>Afshan _Traphood</h3><div class="meta"><span class="pill">Start: (22)</span><span class="pill">End: [37]</span><span class="pill">Ballas</span></div>
+      </div></article>
+    </div>
+    <div class="section-head"><div class="kicker">Family history</div><h2>FAMILY VIDEOS</h2></div>
+    <div class="cards">
+      <article class="card"><div class="card-top"></div>
+        <div class="video-wrap"><video controls playsinline preload="metadata"><source src="assets/traphood_s18_e34.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+        <div class="video-caption">Traphood Family <strong>[S 18] [E 34] Payan Fasl</strong></div>
+      </article>
+      <article class="card"><div class="card-top"></div>
+        <div class="video-wrap"><video controls playsinline preload="metadata"><source src="assets/traphood_s22_e37.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+        <div class="video-caption">Traphood Family <strong>[S 22] [E 37] Payan Fasl</strong></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page" id="players">
+    <div class="section-head"><div class="kicker">The names of the family</div><h2>TOP PLAYERS</h2></div>
+    <div class="card"><div class="card-top"></div><div class="card-body">
+      <div class="roster-group"><div class="group-title">CREATORS</div><div class="roster">
+        <div class="player"><span class="rank">01</span>Vincenzo_Traphood</div>
+        <div class="player"><span class="rank">02</span>Sadra_Traphood</div>
+      </div></div>
+      <div class="roster-group"><div class="group-title">BROTHERS</div><div class="roster">
+        <div class="player"><span class="rank">01</span>Shawty_Traphood</div>
+        <div class="player"><span class="rank">02</span>Abas_Traphood</div>
+        <div class="player"><span class="rank">03</span>Elizabeth_Traphood</div>
+        <div class="player"><span class="rank">04</span>Griffith_Traphood</div>
+        <div class="player"><span class="rank">05</span>Samuel_Traphood</div>
+        <div class="player"><span class="rank">06</span>Nikto_Traphood</div>
+        <div class="player"><span class="rank">07</span>Ehsan_Traphood</div>
+        <div class="player"><span class="rank">08</span>Afshan_Traphood</div>
+        <div class="player"><span class="rank">09</span>Lucifer_Traphood</div>
+        <div class="player"><span class="rank">10</span>Javier_Traphood</div>
+        <div class="player"><span class="rank">11</span>Elman_Traphood</div>
+        <div class="player"><span class="rank">12</span>Bardia_Traphood</div>
+        <div class="player"><span class="rank">13</span>Elwyn_Traphood</div>
+        <div class="player"><span class="rank">14</span>Islam_Traphood</div>
+      </div></div>
+    </div></div>
+    <p class="note" style="text-align:center;margin:18px 0 30px;padding:14px;border:1px solid rgba(243,41,61,.2);border-radius:10px;background:rgba(243,41,61,.06)">شرمنده اسم زیاد بود همینقدر رو جا دادم</p>
+  </section>
+
+
+  <section class="page" id="invite">
+    <div class="section-head"><div class="kicker">Join the family</div><h2>INVITE FORUM</h2></div>
+    <article class="card"><div class="card-top"></div><div class="card-body">
+      <h3>MEMBERSHIP APPLICATION</h3>
+      <p class="helper">فرم زیر را با دقت تکمیل کنید. پس از ارسال، درخواست شما برای بررسی میزبان ثبت می‌شود.</p>
+      <form id="applicationForm">
+        <div class="form-grid">
+          <div class="field"><label for="appName">Name:</label><input id="appName" name="name" maxlength="80" autocomplete="name" required placeholder="Your name or nickname"></div>
+          <div class="field"><label for="appAge">Age:</label><input id="appAge" name="age" type="number" min="13" max="99" required placeholder="Your age"></div>
+          <div class="field"><label for="gameName">Name in game:</label><input id="gameName" name="gameName" maxlength="40" required placeholder="Your SAMP nickname"></div>
+          <div class="field"><label for="irpKnowledge">بلد بودن قوانین گتو [IRP]</label><select id="irpKnowledge" name="irp" required><option value="" disabled selected>انتخاب کنید</option><option value="yes">بله، بلدم</option><option value="somewhat">تا حدودی بلدم</option><option value="no">خیر، هنوز بلد نیستم</option></select></div>
+          <div class="field full"><label for="telegramId">Telegram Id:</label><input id="telegramId" name="telegram" maxlength="64" required placeholder="@Username"></div>
+        </div>
+        <div class="form-actions"><button class="action-btn" id="submitApplication" type="submit">SUBMIT APPLICATION</button></div>
+        <div id="formMessage" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+      <p class="tiny-note">برای حفظ حریم خصوصی، بهتر است از نام مستعار استفاده کنید و اطلاعات غیرضروری وارد نکنید.</p>
+    </div></article>
+    <article class="card" style="margin-top:17px"><div class="card-top"></div><div class="card-body">
+      <h3>1 MINUTE RECORD</h3>
+      <p class="helper">رکورد یک‌دقیقه‌ای خود را مستقیماً در تلگرام برای یکی از آیدی‌های زیر ارسال کنید. ویدئو داخل این فرم آپلود نمی‌شود.</p>
+      <div class="telegram-list"><a href="https://t.me/DerilDixxon" target="_blank" rel="noopener">@DerilDixxon</a><a href="https://t.me/imMmwD" target="_blank" rel="noopener">@imMmwD</a></div>
+    </div></article>
+    <div class="host-box">
+      <div class="section-head" style="padding:8px 0 16px"><div class="kicker">Private access</div><h2>HOST PANEL</h2></div>
+      <div class="card"><div class="card-top"></div><div class="card-body">
+        <div id="hostLoginArea">
+          <h3>HOST LOGIN</h3><p class="helper">ورود فقط برای میزبان مجاز است.</p>
+          <form id="hostLoginForm" class="host-login"><input id="hostEmail" type="email" autocomplete="username" placeholder="Host email" required><input id="hostPassword" type="password" autocomplete="current-password" placeholder="Password" required><button class="action-btn" type="submit">LOGIN</button></form>
+          <div id="loginMessage" class="status-msg" role="status"></div>
+        </div>
+        <div id="hostDashboard" hidden>
+          <div class="application-head"><h3>APPLICATIONS</h3><span id="pendingCount" class="app-status">0 PENDING</span></div>
+          <button id="refreshApplications" class="action-btn secondary" type="button">REFRESH</button>
+          <button id="hostLogout" class="logout-btn" type="button">LOG OUT</button>
+          <div id="applicationsList"><p class="helper">درخواستی وجود ندارد.</p></div>
+          <div id="dashboardMessage" class="status-msg" role="status"></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="page" id="photos">
+    <div class="section-head"><div class="kicker">Moments & memories</div><h2>PHOTOS</h2></div>
+    <div class="card"><div class="card-top"></div><div class="card-body"><p class="note">Your family photos will appear here. Send the pictures whenever you're ready.</p></div></div>
+  </section>
+</main>
+<footer>TRAPHOOD · LEGENDARY BROTHERS</footer>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-btn active" data-page="home"><span class="ico">⌂</span>HOME</button>
+  <button class="nav-btn" data-page="leadership"><span class="ico">♛</span>LEADERSHIP</button>
+  <button class="nav-btn" data-page="players"><span class="ico">★</span>TOP PLAYERS</button>
+  <button class="nav-btn" data-page="photos"><span class="ico">▧</span>PHOTOS</button>
+  <button class="nav-btn" data-page="invite"><span class="ico">✚</span>INVITE</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const buttons=[...document.querySelectorAll(".nav-btn")];
+const pages=[...document.querySelectorAll(".page")];
+buttons.forEach(button=>button.addEventListener("click",()=>{
+  const target=button.dataset.page;
+  pages.forEach(page=>page.classList.toggle("active",page.id===target));
+  buttons.forEach(item=>item.classList.toggle("active",item===button));
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+
+// Supabase-backed application form and host dashboard.
+const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
+const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
+const form = document.getElementById('applicationForm');
+const formMessage = document.getElementById('formMessage');
+const showMessage = (el, message, kind='') => { el.textContent=message; el.className='status-msg show '+kind; };
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) { showMessage(formMessage,'فرم هنوز به دیتابیس متصل نشده است. ابتدا راهنمای README-SETUP-FA.md را انجام دهید.','error'); return; }
+  const submit=document.getElementById('submitApplication'); submit.disabled=true;
+  const data={applicant_name:document.getElementById('appName').value.trim(),age:Number(document.getElementById('appAge').value),game_name:document.getElementById('gameName').value.trim(),irp_knowledge:document.getElementById('irpKnowledge').value,telegram_id:document.getElementById('telegramId').value.trim().replace(/^@/,'')};
+  const {error}=await supabaseClient.from('membership_applications').insert(data);
+  submit.disabled=false;
+  if(error){showMessage(formMessage,'ارسال درخواست انجام نشد. تنظیمات دیتابیس را بررسی کنید.','error');}
+  else {form.reset();showMessage(formMessage,'درخواست شما با موفقیت ثبت شد. رکورد یک‌دقیقه‌ای را هم در تلگرام ارسال کنید.','success');}
+});
+const loginForm=document.getElementById('hostLoginForm');
+const loginMessage=document.getElementById('loginMessage');
+const hostLoginArea=document.getElementById('hostLoginArea');
+const hostDashboard=document.getElementById('hostDashboard');
+const applicationsList=document.getElementById('applicationsList');
+const dashboardMessage=document.getElementById('dashboardMessage');
+function setHostView(isLoggedIn){hostLoginArea.hidden=isLoggedIn;hostDashboard.hidden=!isLoggedIn;}
+async function loadApplications(){
+  if(!supabaseClient){showMessage(dashboardMessage,'اتصال دیتابیس تنظیم نشده است.','error');return;}
+  applicationsList.innerHTML='<p class="helper">در حال دریافت درخواست‌ها...</p>';
+  const {data,error}=await supabaseClient.from('membership_applications').select('*').order('created_at',{ascending:false});
+  if(error){applicationsList.innerHTML='';showMessage(dashboardMessage,'دریافت درخواست‌ها ناموفق بود. دسترسی میزبان و تنظیمات RLS را بررسی کنید.','error');return;}
+  const pending=(data||[]).filter(x=>x.status==='pending').length;
+  document.getElementById('pendingCount').textContent=pending+' PENDING';
+  if(!data || !data.length){applicationsList.innerHTML='<p class="helper">هنوز درخواستی ثبت نشده است.</p>';return;}
+  applicationsList.innerHTML='';
+  for(const item of data){
+    const card=document.createElement('article');card.className='application';
+    const date=new Date(item.created_at).toLocaleString();
+    const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
+    const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    card.innerHTML=`<div class="application-head"><strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong><span class="app-status">${safe(item.status.toUpperCase())}</span></div><p><b>Age:</b> ${safe(item.age)}</p><p><b>IRP:</b> ${safe(irpLabel)}</p><p><b>Telegram:</b> @${safe(item.telegram_id)}</p><p class="tiny-note">${safe(date)}</p>`;
+    if(item.status==='pending'){
+      const actions=document.createElement('div');actions.className='app-actions';
+      const accept=document.createElement('button');accept.className='accept-btn';accept.textContent='ACCEPT';accept.addEventListener('click',()=>updateStatus(item.id,'accepted'));
+      const reject=document.createElement('button');reject.className='reject-btn';reject.textContent='REJECT';reject.addEventListener('click',()=>updateStatus(item.id,'rejected'));
+      actions.append(accept,reject);card.append(actions);
+    }
+    applicationsList.append(card);
+  }
+}
+async function updateStatus(id,status){
+  const {error}=await supabaseClient.from('membership_applications').update({status}).eq('id',id);
+  if(error){showMessage(dashboardMessage,'تغییر وضعیت انجام نشد. دسترسی میزبان را بررسی کنید.','error');return;}
+  showMessage(dashboardMessage,status==='accepted'?'درخواست تأیید شد.':'درخواست رد شد.','success');
+  await loadApplications();
+}
+loginForm.addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  if(!supabaseClient){showMessage(loginMessage,'ابتدا Supabase را طبق راهنما تنظیم کنید.','error');return;}
+  const {error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('hostEmail').value.trim(),password:document.getElementById('hostPassword').value});
+  if(error){showMessage(loginMessage,'ورود انجام نشد. ایمیل یا رمز را بررسی کنید.','error');return;}
+  setHostView(true);await loadApplications();
+});
+document.getElementById('refreshApplications').addEventListener('click',loadApplications);
+document.getElementById('hostLogout').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut();setHostView(false);loginForm.reset();});
+if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session){setHostView(true);loadApplications();}});}
+
+</script>
+</body>
+</html>
