@@ -23,13 +23,13 @@ with check (status = 'pending');
 drop policy if exists "host can read applications" on public.membership_applications;
 create policy "host can read applications"
 on public.membership_applications for select to authenticated
-using ((auth.jwt() ->> 'email') = 'ADMIN_EMAIL_HERE');
+using ((auth.jwt() ->> 'email') = 'traphoodlegendrybrothers@gmail.com');
 
 drop policy if exists "host can update applications" on public.membership_applications;
 create policy "host can update applications"
 on public.membership_applications for update to authenticated
-using ((auth.jwt() ->> 'email') = 'ADMIN_EMAIL_HERE')
-with check ((auth.jwt() ->> 'email') = 'ADMIN_EMAIL_HERE');
+using ((auth.jwt() ->> 'email') = 'traphoodlegendrybrothers@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'traphoodlegendrybrothers@gmail.com');
 
 grant insert on public.membership_applications to anon, authenticated;
 grant select, update on public.membership_applications to authenticated;
