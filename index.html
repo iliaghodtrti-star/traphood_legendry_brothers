@@ -814,17 +814,24 @@ document.getElementById('accountLogout').addEventListener('click', async () => {
   await refreshAccountUI(null);
 });
 
-// وضعیت ورود هنگام باز شدن سایت
-supabaseClient.auth.getSession().then(({ data, error }) => {
-  if (!error) refreshAccountUI(data.session?.user ?? null);
-});
 
-// بروزرسانی وضعیت بعد از ورود یا خروج
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  setTimeout(() => {
-    refreshAccountUI(session?.user ?? null);
-  }, 0);
-});
+// وضعیت ورود و بروزرسانی حساب
+if (supabaseClient) {
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (!error) refreshAccountUI(data.session?.user ?? null);
+  });
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    setTimeout(() => {
+      refreshAccountUI(session?.user ?? null);
+    }, 0);
+  });
+
+  loadPublicMembers();
+} else {
+  document.getElementById('publicMembers').textContent =
+    'اتصال دیتابیس برقرار نیست.';
+}
 
 // تغییر نام نمایشی (محدود به هر ۷ روز)
 document.getElementById('changeNameForm').addEventListener('submit', async (e) => {
