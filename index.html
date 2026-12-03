@@ -796,15 +796,32 @@ loginForm.addEventListener('submit', async (event) => {
 const { data: access, error: accessError } =
   await supabaseClient.rpc('is_host_or_creator');
 
-if (accessError || access !== true) {
+if (accessError) {
+  showMessage(
+    loginMessage,
+    'خطای بررسی دسترسی: ' + accessError.message,
+    'error'
+  );
+  return;
+}
+
+if (access !== true) {
   await supabaseClient.auth.signOut();
   setHostView(false);
-  showMessage(loginMessage, 'این حساب اجازه ورود به پنل Host را ندارد.', 'error');
+  showMessage(
+    loginMessage,
+    'این حساب دسترسی Founder یا Host ندارد.',
+    'error'
+  );
   return;
 }
 
 setHostView(true);
+showMessage(loginMessage, 'ورود موفق بود؛ در حال دریافت درخواست‌ها...', 'success');
 await loadApplications();
+  
+  
+  
 
     
     
