@@ -713,6 +713,243 @@ if(supabaseClient){
   });
 }
 
+// ===== TRAPHOOD ACCOUNT SYSTEM =====
+
+const accountAuth = document.getElementById('accountAuth');
+const myProfile = document.getElementById('myProfile');
+const accountMessage = document.getElementById('accountMessage');
+
+function accountMsg(message, error = false) {
+  accountMessage.textContent = message;
+  accountMessage.className = error
+    ? 'status-msg error'
+    : 'status-msg success';
+}
+
+async function refreshAccountUI(user) {
+  if (!user) {
+    accountAuth.hidden = false;
+    myProfile.hidden = true;
+    return;
+  }
+
+  accountAuth.hidden = true;
+  myProfile.hidden = false;
+
+  const { data, error } = await supabaseClient.rpc('get_my_profile');
+
+  if (error || !data?.length) {
+    accountMsg('دریافت پروفایل ناموفق بود.', true);
+    return;
+  }
+
+  const profile = data[0];
+  document.getElementById('myDisplayName').textContent =
+    profile.display_name;
+
+  const avatar = document.getElementById('myAvatar');
+  if (profile.avatar_url) {
+    avatar.src = profile.avatar_url;
+    avatar.hidden = false;
+  } else {
+    avatar.removeAttribute('src');
+    avatar.hidden = true;
+  }
+}
+
+// ثبت‌نام
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  if (!supabaseClient) return accountMsg('اتصال دیتابیس برقرار نیست.', true);
+
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: { data: { display_name: name } }
+  });
+
+  if (error) return accountMsg(error.message, true);
+
+  if (data.session) {
+    await refreshAccountUI(data.user);
+    accountMsg('حساب کاربری ساخته شد.');
+  } else {
+    accountMsg('ثبت‌نام انجام شد؛ ایمیلت را برای تأیید بررسی کن.');
+  }
+});
+
+// ورود
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) return accountMsg('ورود ناموفق بود؛ ایمیل و رمز را بررسی کن.', true);
+
+  await refreshAccountUI(data.user);
+  accountMsg('با موفقیت وارد شدی.');
+});
+
+// خروج
+document.getElementById('accountLogout').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) return accountMsg('خروج ناموفق بود.', true);
+
+  await refreshAccountUI(null);
+});
+
+// وضعیت ورود هنگام باز شدن سایت
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (!error) refreshAccountUI(data.session?.user ?? null);
+});
+
+// بروزرسانی وضعیت بعد از ورود یا خروج
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  setTimeout(() => {
+    refreshAccountUI(session?.user ?? null);
+  }, 0);
+});
+
+// تغییر نام نمایشی (محدود به هر ۷ روز)
+document.getElementById('changeNameForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById('newDisplayName').value.trim();
+
+  const { error } = await supabaseClient.rpc('change_my_display_name', {
+    p_new_name: name
+  });
+
+  if (error) {
+    if (error.message.includes('NAME_CHANGE_COOLDOWN')) {
+      accountMsg('برای تغییر دوباره نام باید ۷ روز صبر کنی.', true);
+    } else {
+      accountMsg('تغییر نام انجام نشد: ' + error.message, true);
+    }
+    return;
+  }
+
+  document.getElementById('newDisplayName').value = '';
+  await refreshAccountUI((await supabaseClient.auth.getUser()).data.user);
+  accountMsg('نام نمایشی با موفقیت تغییر کرد.');
+});
+
+// آپلود عکس پروفایل
+document.getElementById('avatarForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const fileInput = document.getElementById('avatarFile');
+  const file = fileInput.files[0];
+
+  if (!file) {
+    accountMsg('اول یک عکس انتخاب کن.', true);
+    return;
+  }
+
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+  if (!allowedTypes.includes(file.type)) {
+    accountMsg('فقط عکس JPG، PNG یا WEBP مجاز است.', true);
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    accountMsg('حجم عکس باید کمتر از ۲ مگابایت باشد.', true);
+    return;
+  }
+
+  const { data: userData } = await supabaseClient.auth.getUser();
+  const user = userData.user;
+
+  if (!user) {
+    accountMsg('ابتدا وارد حساب شو.', true);
+    return;
+  }
+
+  const extension = file.type.split('/')[1].replace('jpeg', 'jpg');
+  const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+  const { error: uploadError } = await supabaseClient.storage
+    .from('avatars')
+    .upload(path, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (uploadError) {
+    accountMsg('آپلود عکس ناموفق بود: ' + uploadError.message, true);
+    return;
+  }
+
+  const { data: urlData } = supabaseClient.storage
+    .from('avatars')
+    .getPublicUrl(path);
+
+  const { error: saveError } = await supabaseClient.rpc('set_my_avatar_url', {
+    p_avatar_url: urlData.publicUrl
+  });
+
+  if (saveError) {
+    accountMsg('ذخیره عکس انجام نشد: ' + saveError.message, true);
+    return;
+  }
+
+  fileInput.value = '';
+  await refreshAccountUI(user);
+  accountMsg('عکس پروفایل با موفقیت تغییر کرد.');
+});
+
+// نمایش عمومی اعضا؛ فقط نام نمایشی و عکس
+async function loadPublicMembers() {
+  const membersBox = document.getElementById('publicMembers');
+
+  const { data, error } = await supabaseClient.rpc('get_public_profiles');
+
+  membersBox.replaceChildren();
+
+  if (error) {
+    membersBox.textContent = 'دریافت اعضا ناموفق بود.';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    membersBox.textContent = 'هنوز عضوی ثبت‌نام نکرده است.';
+    return;
+  }
+
+  data.forEach((member) => {
+    const card = document.createElement('div');
+    card.className = 'member-card';
+
+    if (member.avatar_url) {
+      const avatar = document.createElement('img');
+      avatar.className = 'profile-avatar';
+      avatar.src = member.avatar_url;
+      avatar.alt = 'Profile picture';
+      card.appendChild(avatar);
+    }
+
+    const name = document.createElement('strong');
+    name.textContent = member.display_name;
+    card.appendChild(name);
+
+    membersBox.appendChild(card);
+  });
+}
+
+loadPublicMembers();
+
 </script>
 </body>
 </html>
