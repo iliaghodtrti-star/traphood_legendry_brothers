@@ -1150,6 +1150,128 @@ if (supabaseClient) {
 }
 
 
+// ===== CREATOR RANK MANAGEMENT =====
+
+const CREATOR_USER_ID = 'ce6a9b4c-bedb-4377-a9c3-b1383f3d7df3';
+
+const creatorLoadButton = document.getElementById('loadCreatorMembers');
+const creatorMembersList = document.getElementById('creatorMembersList');
+const creatorMessage = document.getElementById('creatorMessage');
+
+const availableRoles = [
+  'Founder',
+  'Co-Founder',
+  'Manager',
+  'Host',
+  'Member'
+];
+
+function creatorStatus(message, error = false) {
+  creatorMessage.textContent = message;
+  creatorMessage.className = error
+    ? 'status-msg show error'
+    : 'status-msg show success';
+}
+
+creatorLoadButton.addEventListener('click', async () => {
+  if (!supabaseClient) {
+    creatorStatus('Supabase connection unavailable.', true);
+    return;
+  }
+
+  creatorLoadButton.disabled = true;
+  creatorMembersList.replaceChildren();
+  creatorStatus('Loading members...');
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || userData.user?.id !== CREATOR_USER_ID) {
+    creatorStatus('Creator access denied.', true);
+    creatorLoadButton.disabled = false;
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.rpc('get_creator_members');
+
+  creatorLoadButton.disabled = false;
+
+  if (error) {
+    creatorStatus('Could not load members: ' + error.message, true);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    creatorStatus('No registered members found.');
+    return;
+  }
+
+  data.forEach(member => {
+    const card = document.createElement('div');
+    card.className = 'member-card';
+
+    if (member.avatar_url) {
+      const avatar = document.createElement('img');
+      avatar.className = 'profile-avatar';
+      avatar.src = member.avatar_url;
+      avatar.alt = 'Member avatar';
+      card.appendChild(avatar);
+    }
+
+    const name = document.createElement('strong');
+    name.textContent = member.display_name;
+    card.appendChild(name);
+
+    const roleSelect = document.createElement('select');
+
+    availableRoles.forEach(role => {
+      const option = document.createElement('option');
+      option.value = role;
+      option.textContent = role;
+      roleSelect.appendChild(option);
+    });
+
+    roleSelect.value = member.role || 'Member';
+
+    if (member.user_id === CREATOR_USER_ID) {
+      roleSelect.value = 'Founder';
+      roleSelect.disabled = true;
+    }
+
+    roleSelect.addEventListener('change', async () => {
+      roleSelect.disabled = true;
+
+      const { error } = await supabaseClient.rpc(
+        'set_member_role',
+        {
+          p_user_id: member.user_id,
+          p_role: roleSelect.value
+        }
+      );
+
+      if (error) {
+        creatorStatus('Rank update failed: ' + error.message, true);
+        roleSelect.value = member.role || 'Member';
+      } else {
+        member.role = roleSelect.value;
+        creatorStatus(
+          member.display_name + ' rank updated to ' + member.role
+        );
+      }
+
+      if (member.user_id !== CREATOR_USER_ID) {
+        roleSelect.disabled = false;
+      }
+    });
+
+    card.appendChild(roleSelect);
+    creatorMembersList.appendChild(card);
+  });
+
+  creatorStatus(data.length + ' members loaded.');
+});
+
 </script>
 </body>
 </html>
