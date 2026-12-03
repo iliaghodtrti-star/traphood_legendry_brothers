@@ -722,8 +722,13 @@ const accountMessage = document.getElementById('accountMessage');
 function accountMsg(message, error = false) {
   accountMessage.textContent = message;
   accountMessage.className = error
-    ? 'status-msg error'
-    : 'status-msg success';
+    ? 'status-msg show error'
+    : 'status-msg show success';
+  }
+  
+  
+    
+    
 }
 
 async function refreshAccountUI(user) {
