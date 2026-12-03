@@ -792,15 +792,28 @@ loginForm.addEventListener('submit', async (event) => {
     return;
   }
 
-  if (data.user.email !== 'traphoodlegendarybrothers@gmail.com') {
-    await supabaseClient.auth.signOut();
-    setHostView(false);
-    showMessage(loginMessage, 'این حساب اجازه ورود به پنل Host را ندارد.', 'error');
-    return;
-  }
+  
+const { data: access, error: accessError } =
+  await supabaseClient.rpc('is_host_or_creator');
 
-  setHostView(true);
-  await loadApplications();
+if (accessError || access !== true) {
+  await supabaseClient.auth.signOut();
+  setHostView(false);
+  showMessage(loginMessage, 'این حساب اجازه ورود به پنل Host را ندارد.', 'error');
+  return;
+}
+
+setHostView(true);
+await loadApplications();
+
+    
+    
+    
+    
+  
+
+  
+  
 });
   
   
