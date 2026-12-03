@@ -339,7 +339,61 @@ footer{text-align:center;color:#686873;font:600 9px "Orbitron",sans-serif;letter
       </div></div>
     </div>
   </section>
+<section id="account" class="page">
+  <div class="section-title">
+    <h2>ACCOUNT</h2>
+    <p>TRAPHOOD MEMBER PROFILE</p>
+  </div>
 
+  <div class="account-box" id="accountAuth">
+    <h3>CREATE ACCOUNT</h3>
+    <form class="account-form" id="signupForm">
+      <input id="signupName" type="text" placeholder="Display Name" minlength="2" maxlength="30" required>
+      <input id="signupEmail" type="email" placeholder="Email" required>
+      <input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+      <button class="action-btn" type="submit">CREATE ACCOUNT</button>
+    </form>
+
+    <hr>
+    <h3>LOGIN</h3>
+    <form class="account-form" id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button class="action-btn" type="submit">LOGIN</button>
+    </form>
+    <p id="accountMessage" class="status-msg"></p>
+  </div>
+
+  <div class="account-box" id="myProfile" hidden>
+    <h3>MY PROFILE</h3>
+    <div class="profile-info">
+      <img id="myAvatar" class="profile-avatar" alt="Profile picture">
+      <strong id="myDisplayName"></strong>
+    </div>
+
+    <form class="account-form" id="avatarForm">
+      <label for="avatarFile">Change profile picture</label>
+      <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+      <button class="action-btn" type="submit">UPLOAD AVATAR</button>
+    </form>
+
+    <hr>
+    <form class="account-form" id="changeNameForm">
+      <input id="newDisplayName" type="text" minlength="2" maxlength="30" placeholder="New display name" required>
+      <button class="action-btn" type="submit">CHANGE NAME</button>
+      <p class="helper">Display name can be changed once every 7 days.</p>
+    </form>
+
+    <button id="accountLogout" class="logout-btn" type="button">LOG OUT</button>
+  </div>
+
+  <div class="account-box">
+    <h3>TRAPHOOD MEMBERS</h3>
+    <div id="publicMembers" class="member-list">
+      <p class="helper">Loading members...</p>
+    </div>
+  </div>
+</section>
   <section class="page" id="photos">
     <div class="section-head"><div class="kicker">Moments & memories</div><h2>PHOTOS</h2></div>
     <div class="card"><div class="card-top"></div><div class="card-body"><p class="note">Your family photos will appear here. Send the pictures whenever you're ready.</p></div></div>
