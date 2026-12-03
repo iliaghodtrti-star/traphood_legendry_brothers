@@ -379,70 +379,118 @@ const hostDashboard=document.getElementById('hostDashboard');
 const applicationsList=document.getElementById('applicationsList');
 const dashboardMessage=document.getElementById('dashboardMessage');
 function setHostView(isLoggedIn){hostLoginArea.hidden=isLoggedIn;hostDashboard.hidden=!isLoggedIn;}
-async function loadApplications(){
-  if(!supabaseClient){showMessage(dashboardMessage,'اتصال دیتابیس تنظیم نشده است.','error');return;}
-  applicationsList.innerHTML='<p class="helper">در حال دریافت درخواست‌ها...</p>';
-  const {data,error}=await supabaseClient.from('membership_applications').select('*').eq('hidden_from_host',false).order('created_at',{ascending:false});
-  if(error){applicationsList.innerHTML='';showMessage(dashboardMessage,'دریافت درخواست‌ها ناموفق بود. دسترسی میزبان و تنظیمات RLS را بررسی کنید.','error');return;}
-  const pending=(data||[]).filter(x=>x.status==='pending').length;
-  document.getElementById('pendingCount').textContent=pending+' PENDING';
-  if(!data || !data.length){applicationsList.innerHTML='<p class="helper">هنوز درخواستی ثبت نشده است.</p>';return;}
-  applicationsList.innerHTML='';
-  const accepted = (data || []).filter(x => x.status === 'accepted');
-const acceptedSection = document.createElement('div');
-acceptedSection.innerHTML = `
-  <h3 style="margin:20px 0 12px;color:#ff6474">
-    ACCEPTED APPLICATIONS (${accepted.length})
-  </h3>
-`;
-applicationsList.append(acceptedSection);
-  for (const item of accepted) {
-  const card = document.createElement('article');
-  card.className = 'application';
 
-  const date = new Date(item.created_at).toLocaleString();
-  const safe = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
+async function loadApplications(){
+  if(!supabaseClient){
+    showMessage(dashboardMessage,'اتصال دیتابیس تنظیم نشده است.','error');
+    return;
+  }
+
+  applicationsList.innerHTML='<p class="helper">در حال دریافت درخواست‌ها...</p>';
+
+  const {data,error}=await supabaseClient
+    .from('membership_applications')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    applicationsList.innerHTML='';
+    showMessage(dashboardMessage,'دریافت درخواست‌ها ناموفق بود. دسترسی میزبان و تنظیمات RLS را بررسی کنید.','error');
+    return;
+  }
+
+  const all = data || [];
+  const accepted = all.filter(x => x.status === 'accepted');
+  const mainApplications = all.filter(x =>
+    x.hidden_from_host === false && x.status !== 'accepted'
+  );
+
+  const pending = mainApplications.filter(x => x.status === 'pending').length;
+  document.getElementById('pendingCount').textContent=pending+' PENDING';
+
+  applicationsList.innerHTML='';
+
+  const acceptedSection=document.createElement('div');
+  acceptedSection.innerHTML=`
+    <h3 style="margin:20px 0 12px;color:#ff6474">
+      ACCEPTED APPLICATIONS (${accepted.length})
+    </h3>
+  `;
+  applicationsList.append(acceptedSection);
+
+  const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 
-  const irpLabel = item.irp_knowledge === 'yes'
-    ? 'بله'
-    : item.irp_knowledge === 'somewhat' ? 'تا حدودی' : 'خیر';
-
-  card.innerHTML = `
-    <div class="application-head">
-      <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
-      <span class="app-status">ACCEPTED</span>
-    </div>
-    <p><b>Age:</b> ${safe(item.age)}</p>
-    <p><b>IRP:</b> ${safe(irpLabel)}</p>
-    <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
-    <p><b>Phone:</b> ${safe(item.phone_number)}</p>
-    <p class="tiny-note">${safe(date)}</p>
-  `;
-
-  applicationsList.append(card);
-  }
-  const mainApplications = (data || []).filter(x => x.status !== 'accepted');
-  for(const item of mainApplications){
-    const card=document.createElement('article');card.className='application';
+  for(const item of accepted){
+    const card=document.createElement('article');
+    card.className='application';
     const date=new Date(item.created_at).toLocaleString();
     const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
-    const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    card.innerHTML=`<div class="application-head"><strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong><span class="app-status">${safe(item.status.toUpperCase())}</span></div><p><b>Age:</b> ${safe(item.age)}</p><p><b>IRP:</b> ${safe(irpLabel)}</p><p><b>Telegram:</b> @${safe(item.telegram_id)}</p><p><b>Phone:</b> ${safe(item.phone_number)}</p><p class="tiny-note">${safe(date)}</p>`;
+
+    card.innerHTML=`
+      <div class="application-head">
+        <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
+        <span class="app-status">ACCEPTED</span>
+      </div>
+      <p><b>Age:</b> ${safe(item.age)}</p>
+      <p><b>IRP:</b> ${safe(irpLabel)}</p>
+      <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
+      <p><b>Phone:</b> ${safe(item.phone_number)}</p>
+      <p class="tiny-note">${safe(date)}</p>
+    `;
+    applicationsList.append(card);
+  }
+
+  if(mainApplications.length===0){
+    const empty=document.createElement('p');
+    empty.className='helper';
+    empty.textContent='درخواست بررسی‌نشده‌ای وجود ندارد.';
+    applicationsList.append(empty);
+  }
+
+  for(const item of mainApplications){
+    const card=document.createElement('article');
+    card.className='application';
+    const date=new Date(item.created_at).toLocaleString();
+    const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
+
+    card.innerHTML=`
+      <div class="application-head">
+        <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
+        <span class="app-status">${safe(item.status.toUpperCase())}</span>
+      </div>
+      <p><b>Age:</b> ${safe(item.age)}</p>
+      <p><b>IRP:</b> ${safe(irpLabel)}</p>
+      <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
+      <p><b>Phone:</b> ${safe(item.phone_number)}</p>
+      <p class="tiny-note">${safe(date)}</p>
+    `;
+
     if(item.status==='pending'){
-      const actions=document.createElement('div');actions.className='app-actions';
-      const accept=document.createElement('button');accept.className='accept-btn';accept.textContent='ACCEPT';accept.addEventListener('click',()=>updateStatus(item.id,'accepted'));
-      const reject=document.createElement('button');reject.className='reject-btn';reject.textContent='REJECT';reject.addEventListener('click',()=>updateStatus(item.id,'rejected'));
-      actions.append(accept,reject);card.append(actions);
+      const actions=document.createElement('div');
+      actions.className='app-actions';
+
+      const accept=document.createElement('button');
+      accept.className='accept-btn';
+      accept.textContent='ACCEPT';
+      accept.addEventListener('click',()=>updateStatus(item.id,'accepted'));
+
+      const reject=document.createElement('button');
+      reject.className='reject-btn';
+      reject.textContent='REJECT';
+      reject.addEventListener('click',()=>updateStatus(item.id,'rejected'));
+
+      actions.append(accept,reject);
+      card.append(actions);
     }
+
     applicationsList.append(card);
   }
 }
+
+  
+
 async function updateStatus(id,status){
   const {error}=await supabaseClient.from('membership_applications').update({status}).eq('id',id);
   if(error){showMessage(dashboardMessage,'تغییر وضعیت انجام نشد. دسترسی میزبان را بررسی کنید.','error');return;}
