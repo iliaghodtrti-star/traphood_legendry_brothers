@@ -543,7 +543,13 @@ form.addEventListener('submit', async (event) => {
     showMessage(formMessage, 'اتصال دیتابیس برقرار نیست.', 'error');
     return;
   }
+const { data: sessionData } = await supabaseClient.auth.getSession();
 
+if (!sessionData.session) {
+  showMessage(formMessage, 'ابتدا وارد حساب کاربری شوید.', 'error');
+  await updateInviteAccess();
+  return;
+}
   const submit = document.getElementById('submitApplication');
   submit.disabled = true;
 
