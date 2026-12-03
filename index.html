@@ -585,7 +585,18 @@ document.getElementById('clearReviewedApplications').addEventListener('click', a
   showMessage(dashboardMessage,'فهرست پذیرفته‌شده‌ها مخفی شد.','success');
   await loadApplications();
 });
-  if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session){setHostView(true);loadApplications();}});}
+if(supabaseClient){
+  supabaseClient.auth.getSession().then(({data})=>{
+    const session = data.session;
+
+    if(session?.user?.email === 'traphoodlegendarybrothers@gmail.com'){
+      setHostView(true);
+      loadApplications();
+    } else {
+      setHostView(false);
+    }
+  });
+}
 
 </script>
 </body>
