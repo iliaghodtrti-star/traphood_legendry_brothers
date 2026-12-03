@@ -911,9 +911,11 @@ const accountMessage = document.getElementById('accountMessage');
 
 async function refreshAccountUI(user) {
   const creatorNavBtn = document.getElementById('creatorNavBtn');
-const isCreator = user?.email?.toLowerCase() === 'iliaghodtrti@gmail.com';
+const isCreator = user?.id === 'ce6a9b4c-bedb-4377-a9c3-b1383f3d7df3';
 
 creatorNavBtn.hidden = !isCreator;
+
+
   if (!user) {
     accountAuth.hidden = false;
     myProfile.hidden = true;
