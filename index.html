@@ -538,6 +538,26 @@ document.getElementById('clearReviewedApplications').addEventListener('click', a
   showMessage(dashboardMessage, 'درخواست‌های بررسی‌شده از فهرست مخفی شدند.', 'success');
   await loadApplications();
 });
+  document.getElementById('clearAcceptedApplications').addEventListener('click', async()=>{
+  const button = document.getElementById('clearAcceptedApplications');
+  button.disabled = true;
+
+  const {error} = await supabaseClient
+    .from('membership_applications')
+    .update({hidden_from_accepted:true})
+    .eq('status','accepted')
+    .eq('hidden_from_accepted',false);
+
+  button.disabled = false;
+
+  if(error){
+    showMessage(dashboardMessage,'مخفی‌کردن فهرست پذیرفته‌شده‌ها انجام نشد.','error');
+    return;
+  }
+
+  showMessage(dashboardMessage,'فهرست پذیرفته‌شده‌ها مخفی شد.','success');
+  await loadApplications();
+});
   if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session){setHostView(true);loadApplications();}});}
 
 </script>
