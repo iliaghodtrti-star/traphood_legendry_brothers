@@ -863,7 +863,8 @@ document.getElementById('changeNameForm').addEventListener('submit', async (e) =
 
   document.getElementById('newDisplayName').value = '';
   await refreshAccountUI((await supabaseClient.auth.getUser()).data.user);
-  accountMsg('نام نمایشی با موفقیت تغییر کرد.');
+accountMsg('نام نمایشی با موفقیت تغییر کرد.');
+  
 });
 
 // آپلود عکس پروفایل
