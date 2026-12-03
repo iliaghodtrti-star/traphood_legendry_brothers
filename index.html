@@ -399,6 +399,7 @@ async function loadApplications(){
   }
 
   applicationsList.innerHTML='<p class="helper">در حال دریافت درخواست‌ها...</p>';
+  acceptedApplicationsList.innerHTML='<p class="helper">در حال دریافت پذیرفته‌شده‌ها...</p>';
 
   const {data,error}=await supabaseClient
     .from('membership_applications')
@@ -407,58 +408,33 @@ async function loadApplications(){
 
   if(error){
     applicationsList.innerHTML='';
+    acceptedApplicationsList.innerHTML='';
     showMessage(dashboardMessage,'دریافت درخواست‌ها ناموفق بود. دسترسی میزبان و تنظیمات RLS را بررسی کنید.','error');
     return;
   }
 
-  const all = data || [];
-  const accepted = all.filter(x => x.status === 'accepted');
-  const mainApplications = all.filter(x =>
-    x.hidden_from_host === false && x.status !== 'accepted'
+  const all=data || [];
+
+  const accepted=all.filter(x =>
+    x.status==='accepted' && x.hidden_from_accepted===false
   );
 
-  const pending = mainApplications.filter(x => x.status === 'pending').length;
+  const mainApplications=all.filter(x =>
+    x.hidden_from_host===false
+  );
+
+  const pending=mainApplications.filter(x=>x.status==='pending').length;
   document.getElementById('pendingCount').textContent=pending+' PENDING';
-
-  applicationsList.innerHTML='';
-
-  const acceptedSection=document.createElement('div');
-  acceptedSection.innerHTML=`
-    <h3 style="margin:20px 0 12px;color:#ff6474">
-      ACCEPTED APPLICATIONS (${accepted.length})
-    </h3>
-  `;
-  applicationsList.append(acceptedSection);
 
   const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 
-  for(const item of accepted){
-    const card=document.createElement('article');
-    card.className='application';
-    const date=new Date(item.created_at).toLocaleString();
-    const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
-
-    card.innerHTML=`
-      <div class="application-head">
-        <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
-        <span class="app-status">ACCEPTED</span>
-      </div>
-      <p><b>Age:</b> ${safe(item.age)}</p>
-      <p><b>IRP:</b> ${safe(irpLabel)}</p>
-      <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
-      <p><b>Phone:</b> ${safe(item.phone_number)}</p>
-      <p class="tiny-note">${safe(date)}</p>
-    `;
-    applicationsList.append(card);
-  }
+  applicationsList.innerHTML='';
+  acceptedApplicationsList.innerHTML='';
 
   if(mainApplications.length===0){
-    const empty=document.createElement('p');
-    empty.className='helper';
-    empty.textContent='درخواست بررسی‌نشده‌ای وجود ندارد.';
-    applicationsList.append(empty);
+    applicationsList.innerHTML='<p class="helper">درخواستی وجود ندارد.</p>';
   }
 
   for(const item of mainApplications){
@@ -499,9 +475,33 @@ async function loadApplications(){
 
     applicationsList.append(card);
   }
+
+  if(accepted.length===0){
+    acceptedApplicationsList.innerHTML='<p class="helper">هنوز کسی پذیرفته نشده است.</p>';
+  }
+
+  for(const item of accepted){
+    const card=document.createElement('article');
+    card.className='application';
+    const date=new Date(item.created_at).toLocaleString();
+    const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
+
+    card.innerHTML=`
+      <div class="application-head">
+        <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
+        <span class="app-status">ACCEPTED</span>
+      </div>
+      <p><b>Age:</b> ${safe(item.age)}</p>
+      <p><b>IRP:</b> ${safe(irpLabel)}</p>
+      <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
+      <p><b>Phone:</b> ${safe(item.phone_number)}</p>
+      <p class="tiny-note">${safe(date)}</p>
+    `;
+
+    acceptedApplicationsList.append(card);
+  }
 }
 
-  
 
 async function updateStatus(id,status){
   const {error}=await supabaseClient.from('membership_applications').update({status}).eq('id',id);
