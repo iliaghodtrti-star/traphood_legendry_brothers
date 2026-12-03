@@ -396,6 +396,7 @@ acceptedSection.innerHTML = `
   </h3>
 `;
 applicationsList.append(acceptedSection);
+  const mainApplications = (data || []).filter(x => x.status !== 'accepted');
   for(const item of data){
     const card=document.createElement('article');card.className='application';
     const date=new Date(item.created_at).toLocaleString();
