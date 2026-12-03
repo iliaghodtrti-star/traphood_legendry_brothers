@@ -967,12 +967,7 @@ async function loadPublicMembers() {
   });
 }
 
-if (supabaseClient) {
-  loadPublicMembers();
-} else {
-  document.getElementById('publicMembers').textContent =
-    'اتصال دیتابیس برقرار نیست.';
-}
+
 
 </script>
 </body>
