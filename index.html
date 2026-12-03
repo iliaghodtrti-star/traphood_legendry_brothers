@@ -1078,7 +1078,31 @@ async function loadPublicMembers() {
     membersBox.appendChild(card);
   });
 }
+// کنترل نمایش فرم درخواست عضویت
+const inviteLoginRequired = document.getElementById('inviteLoginRequired');
+const membershipApplicationCard = document.getElementById('membershipApplicationCard');
 
+async function updateInviteAccess() {
+  if (!supabaseClient) return;
+
+  const { data } = await supabaseClient.auth.getSession();
+  const loggedIn = !!data.session?.user;
+
+  inviteLoginRequired.hidden = loggedIn;
+  membershipApplicationCard.hidden = !loggedIn;
+}
+
+document.getElementById('openAccountFromInvite').addEventListener('click', () => {
+  document.querySelector('[data-page="account"]').click();
+});
+
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange(() => {
+    setTimeout(updateInviteAccess, 0);
+  });
+
+  updateInviteAccess();
+}
 
 
 </script>
