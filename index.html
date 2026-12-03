@@ -396,6 +396,36 @@ acceptedSection.innerHTML = `
   </h3>
 `;
 applicationsList.append(acceptedSection);
+  for (const item of accepted) {
+  const card = document.createElement('article');
+  card.className = 'application';
+
+  const date = new Date(item.created_at).toLocaleString();
+  const safe = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+
+  const irpLabel = item.irp_knowledge === 'yes'
+    ? 'بله'
+    : item.irp_knowledge === 'somewhat' ? 'تا حدودی' : 'خیر';
+
+  card.innerHTML = `
+    <div class="application-head">
+      <strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong>
+      <span class="app-status">ACCEPTED</span>
+    </div>
+    <p><b>Age:</b> ${safe(item.age)}</p>
+    <p><b>IRP:</b> ${safe(irpLabel)}</p>
+    <p><b>Telegram:</b> @${safe(item.telegram_id)}</p>
+    <p class="tiny-note">${safe(date)}</p>
+  `;
+
+  applicationsList.append(card);
+  }
   const mainApplications = (data || []).filter(x => x.status !== 'accepted');
   for(const item of mainApplications){
     const card=document.createElement('article');card.className='application';
