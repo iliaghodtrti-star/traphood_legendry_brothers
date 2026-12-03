@@ -858,6 +858,10 @@ const accountMessage = document.getElementById('accountMessage');
 
 
 async function refreshAccountUI(user) {
+  const creatorNavBtn = document.getElementById('creatorNavBtn');
+const isCreator = user?.email?.toLowerCase() === 'iliaghodtrti@gmail.com';
+
+creatorNavBtn.hidden = !isCreator;
   if (!user) {
     accountAuth.hidden = false;
     myProfile.hidden = true;
