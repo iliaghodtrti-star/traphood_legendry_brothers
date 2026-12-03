@@ -433,7 +433,7 @@ applicationsList.append(acceptedSection);
     const date=new Date(item.created_at).toLocaleString();
     const irpLabel=item.irp_knowledge==='yes'?'بله':item.irp_knowledge==='somewhat'?'تا حدودی':'خیر';
     const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    card.innerHTML=`<div class="application-head"><strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong><span class="app-status">${safe(item.status.toUpperCase())}</span></div><p><b>Age:</b> ${safe(item.age)}</p><p><b>IRP:</b> ${safe(irpLabel)}</p><p><b>Telegram:</b> @${safe(item.telegram_id)}</p><p class="tiny-note">${safe(date)}</p>`;
+    card.innerHTML=`<div class="application-head"><strong>${safe(item.applicant_name)} — ${safe(item.game_name)}</strong><span class="app-status">${safe(item.status.toUpperCase())}</span></div><p><b>Age:</b> ${safe(item.age)}</p><p><b>IRP:</b> ${safe(irpLabel)}</p><p><b>Telegram:</b> @${safe(item.telegram_id)}</p><p><b>Phone:</b> ${safe(item.phone_number)}</p><p class="tiny-note">${safe(date)}</p>`;
     if(item.status==='pending'){
       const actions=document.createElement('div');actions.className='app-actions';
       const accept=document.createElement('button');accept.className='accept-btn';accept.textContent='ACCEPT';accept.addEventListener('click',()=>updateStatus(item.id,'accepted'));
