@@ -719,17 +719,24 @@ const accountAuth = document.getElementById('accountAuth');
 const myProfile = document.getElementById('myProfile');
 const accountMessage = document.getElementById('accountMessage');
 
-function accountMsg(message, error = false) {
+
+  
+
+
+  
+
+  function accountMsg(message, error = false) {
   accountMessage.textContent = message;
   accountMessage.className = error
     ? 'status-msg show error'
     : 'status-msg show success';
-  }
+  }  
+  
   
   
     
     
-}
+
 
 async function refreshAccountUI(user) {
   if (!user) {
