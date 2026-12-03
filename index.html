@@ -509,13 +509,40 @@ async function updateStatus(id,status){
   showMessage(dashboardMessage,status==='accepted'?'درخواست تأیید شد.':'درخواست رد شد.','success');
   await loadApplications();
 }
-loginForm.addEventListener('submit',async(event)=>{
+loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if(!supabaseClient){showMessage(loginMessage,'ابتدا Supabase را طبق راهنما تنظیم کنید.','error');return;}
-  const {error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('hostEmail').value.trim(),password:document.getElementById('hostPassword').value});
-  if(error){showMessage(loginMessage,'ورود انجام نشد. ایمیل یا رمز را بررسی کنید.','error');return;}
-  setHostView(true);await loadApplications();
+
+  if (!supabaseClient) {
+    showMessage(loginMessage, 'اتصال Supabase تنظیم نشده است.', 'error');
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById('hostEmail').value.trim(),
+    password: document.getElementById('hostPassword').value
+  });
+
+  if (error) {
+    showMessage(loginMessage, 'ورود انجام نشد. ایمیل یا رمز را بررسی کنید.', 'error');
+    return;
+  }
+
+  if (data.user.email !== 'traphoodlegendarybrothers@gmail.com') {
+    await supabaseClient.auth.signOut();
+    setHostView(false);
+    showMessage(loginMessage, 'این حساب اجازه ورود به پنل Host را ندارد.', 'error');
+    return;
+  }
+
+  setHostView(true);
+  await loadApplications();
 });
+  
+  
+  
+
+  
+
 document.getElementById('refreshApplications').addEventListener('click',loadApplications);
 document.getElementById('hostLogout').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut();setHostView(false);loginForm.reset();});
 document.getElementById('clearReviewedApplications').addEventListener('click', async () => {
