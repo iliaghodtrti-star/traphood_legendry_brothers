@@ -329,7 +329,7 @@ function setHostView(isLoggedIn){hostLoginArea.hidden=isLoggedIn;hostDashboard.h
 async function loadApplications(){
   if(!supabaseClient){showMessage(dashboardMessage,'اتصال دیتابیس تنظیم نشده است.','error');return;}
   applicationsList.innerHTML='<p class="helper">در حال دریافت درخواست‌ها...</p>';
-  const {data,error}=await supabaseClient.from('membership_applications').select('*').order('created_at',{ascending:false});
+  const {data,error}=await supabaseClient.from('membership_applications').select('*').eq('hidden_from_host',false).order('created_at',{ascending:false});
   if(error){applicationsList.innerHTML='';showMessage(dashboardMessage,'دریافت درخواست‌ها ناموفق بود. دسترسی میزبان و تنظیمات RLS را بررسی کنید.','error');return;}
   const pending=(data||[]).filter(x=>x.status==='pending').length;
   document.getElementById('pendingCount').textContent=pending+' PENDING';
@@ -365,7 +365,27 @@ loginForm.addEventListener('submit',async(event)=>{
 });
 document.getElementById('refreshApplications').addEventListener('click',loadApplications);
 document.getElementById('hostLogout').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut();setHostView(false);loginForm.reset();});
-if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session){setHostView(true);loadApplications();}});}
+document.getElementById('clearReviewedApplications').addEventListener('click', async () => {
+  const button = document.getElementById('clearReviewedApplications');
+  button.disabled = true;
+
+  const { error } = await supabaseClient
+    .from('membership_applications')
+    .update({ hidden_from_host: true })
+    .in('status', ['accepted', 'rejected'])
+    .eq('hidden_from_host', false);
+
+  button.disabled = false;
+
+  if (error) {
+    showMessage(dashboardMessage, 'مخفی‌کردن درخواست‌ها انجام نشد.', 'error');
+    return;
+  }
+
+  showMessage(dashboardMessage, 'درخواست‌های بررسی‌شده از فهرست مخفی شدند.', 'success');
+  await loadApplications();
+});
+  if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session){setHostView(true);loadApplications();}});}
 
 </script>
 </body>
