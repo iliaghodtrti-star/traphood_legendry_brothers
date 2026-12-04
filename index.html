@@ -457,7 +457,35 @@ footer{text-align:center;color:#686873;font:600 9px "Orbitron",sans-serif;letter
       <div id="communityComposer" class="card" hidden>
         <div class="card-body">
           <h3>CREATE POST</h3>
-          <div id="communityComposerContent"></div>
+          <div id="communityComposerContent">
+  <form id="communityPostForm">
+    <label for="communityPostText">متن پست</label>
+    <textarea
+      id="communityPostText"
+      rows="4"
+      maxlength="5000"
+      placeholder="متن پست خود را بنویسید..."
+    ></textarea>
+
+    <label for="communityPostMedia">عکس‌ها یا ویدیو</label>
+    <input
+      id="communityPostMedia"
+      type="file"
+      accept="image/*,video/*"
+      multiple
+    >
+
+    <p class="helper">
+      حداکثر ۱۰ عکس یا یک ویدیو؛ حجم هر فایل حداکثر ۵۰ مگابایت.
+    </p>
+
+    <button class="action-btn" type="submit">
+      PUBLISH POST
+    </button>
+
+    <p id="communityPostMessage" class="helper"></p>
+  </form>
+          </div>
         </div>
       </div>
 
