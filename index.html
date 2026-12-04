@@ -1460,6 +1460,32 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* MEMBERS MOBILE LAYOUT FIX */
+@media (max-width: 600px) {
+  #account .member-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #account .member-card {
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  #account .member-card strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  #account .member-card img {
+    flex-shrink: 0;
+  }
+}
   
   </style>
 
