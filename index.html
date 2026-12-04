@@ -231,10 +231,33 @@ footer{text-align:center;color:#686873;font:600 9px "Orbitron",sans-serif;letter
   visibility: visible;
   opacity: 1;
     } 
+  .bottom-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.bottom-nav.creator-visible {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+  #accountCircleBtn {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,41,61,.65);
+  background: rgba(17,17,23,.95);
+  color: #ff6575;
+  font-size: 23px;
+  cursor: pointer;
+  }
   </style>
 </head>
 <body>
-<header>
+<button id="accountCircleBtn" type="button" aria-label="Account">♙</button>
+  
+  <header>
   <div class="logo">TRAP<span>HOOD</span></div>
   <div class="tagline">LEGENDARY BROTHERS</div>
 </header>
