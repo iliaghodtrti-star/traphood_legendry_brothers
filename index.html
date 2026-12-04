@@ -1165,15 +1165,14 @@ const accountMessage = document.getElementById('accountMessage');
     : 'status-msg show success';
   }  
   
-  
-  
-    
-    
-
-async function publishCommunityPost(event) {
+ async function publishCommunityPost(event) {
   event.preventDefault();
 
   const message = document.getElementById('communityPostMessage');
+  const submitButton = document.querySelector(
+    '#communityPostForm button[type="submit"]'
+  );
+
   const text = document.getElementById('communityPostText').value.trim();
   const files = Array.from(
     document.getElementById('communityPostMedia').files
@@ -1181,8 +1180,15 @@ async function publishCommunityPost(event) {
 
   message.textContent = '';
 
-  const { data: { user }, error: userError } =
+  if (!supabaseClient) {
+    message.textContent = 'اتصال دیتابیس برقرار نیست.';
+    return;
+  }
+
+  const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
+
+  const user = userData?.user;
 
   if (userError || !user) {
     message.textContent = 'ابتدا وارد حساب شوید.';
@@ -1202,24 +1208,53 @@ async function publishCommunityPost(event) {
     return;
   }
 
-  if (isVideo && (files.length !== 1 || isImage)) {
-    message.textContent = 'هر پست فقط می‌تواند یک ویدیو یا حداکثر ۱۰ عکس داشته باشد.';
+  if (files.some(file =>
+    !file.type.startsWith('image/') &&
+    !file.type.startsWith('video/')
+  )) {
+    message.textContent = 'فقط فایل عکس یا ویدیو مجاز است.';
     return;
   }
 
-  if (isImage && (files.length > 10 || files.some(file => !file.type.startsWith('image/')))) {
+  if (isVideo && (files.length !== 1 || isImage)) {
+    message.textContent = 'هر پست فقط می‌تواند یک ویدیو داشته باشد.';
+    return;
+  }
+
+  if (isImage && files.length > 10) {
     message.textContent = 'حداکثر ۱۰ عکس می‌توانید انتخاب کنید.';
     return;
   }
 
-  message.textContent = 'در حال بررسی و آماده‌سازی پست...';
+  const postType = isVideo ? 'video' : isImage ? 'image' : 'text';
+  const uploadedPaths = [];
+  let createdPostId = null;
 
-  let uploadedPaths = [];
+  submitButton.disabled = true;
 
   try {
-    const postType = isVideo ? 'video' : isImage ? 'image' : 'text';
+    // آپلود فایل‌ها قبل از ثبت پست
+    message.textContent = 'در حال آپلود فایل‌ها...';
 
-    // ابتدا پست را ایجاد می‌کنیم تا مجوز انتشار در دیتابیس بررسی شود.
+    for (const file of files) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from('community-media')
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPaths.push(path);
+    }
+
+    // ثبت پست با مسیر رسانه از همان ابتدا
+    message.textContent = 'در حال ثبت پست...';
+
     const { data: post, error: postError } = await supabaseClient
       .from('community_posts')
       .insert({
@@ -1227,60 +1262,246 @@ async function publishCommunityPost(event) {
         post_type: postType,
         body: text,
         caption: text,
-        media_path: null
+        media_path: uploadedPaths[0] || null
       })
       .select('id')
       .single();
 
     if (postError) throw postError;
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const extension = file.name.split('.').pop().toLowerCase();
-      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+    createdPostId = post.id;
 
-      const { error: uploadError } = await supabaseClient.storage
-        .from('community-media')
-        .upload(path, file, { upsert: false });
+    // ثبت عکس‌های آلبوم
+    if (postType === 'image') {
+      const mediaRows = uploadedPaths.map((path, index) => ({
+        post_id: post.id,
+        storage_path: path,
+        position: index + 1
+      }));
 
-      if (uploadError) throw uploadError;
+      const { error: mediaError } = await supabaseClient
+        .from('community_post_media')
+        .insert(mediaRows);
 
-      uploadedPaths.push(path);
-    }
-
-    if (uploadedPaths.length > 0) {
-      const { error: updateError } = await supabaseClient
-        .from('community_posts')
-        .update({ media_path: uploadedPaths[0] })
-        .eq('id', post.id)
-        .eq('author_id', user.id);
-
-      if (updateError) throw updateError;
-
-      if (postType === 'image') {
-        const mediaRows = uploadedPaths.map((path, index) => ({
-          post_id: post.id,
-          storage_path: path,
-          position: index + 1
-        }));
-
-        const { error: mediaError } = await supabaseClient
-          .from('community_post_media')
-          .insert(mediaRows);
-
-        if (mediaError) throw mediaError;
-      }
+      if (mediaError) throw mediaError;
     }
 
     document.getElementById('communityPostForm').reset();
     message.textContent = 'پست با موفقیت منتشر شد.';
+
     await loadCommunityPosts();
 
   } catch (error) {
     console.error('Community publish error:', error);
-    message.textContent = 'انتشار پست انجام نشد: ' + (error.message || 'خطای نامشخص');
+
+    // پاک‌سازی فایل‌ها و پست ناقص در صورت بروز خطا
+    if (createdPostId !== null) {
+      await supabaseClient
+        .from('community_posts')
+        .delete()
+        .eq('id', createdPostId)
+        .eq('author_id', user.id);
+    }
+
+    if (uploadedPaths.length > 0) {
+      await supabaseClient.storage
+        .from('community-media')
+        .remove(uploadedPaths);
+    }
+
+    message.textContent =
+      'انتشار پست انجام نشد: ' + (error.message || 'خطای نامشخص');
+
+  } finally {
+    submitButton.disabled = false;
   }
 }
+
+
+// اتصال فرم انتشار پست
+document.getElementById('communityPostForm')
+  .addEventListener('submit', publishCommunityPost);
+
+
+// ===== LOAD COMMUNITY POSTS =====
+
+async function loadCommunityPosts() {
+  const postsBox = document.getElementById('communityPosts');
+
+  if (!supabaseClient) {
+    postsBox.textContent = 'اتصال دیتابیس برقرار نیست.';
+    return;
+  }
+
+  postsBox.textContent = 'در حال دریافت پست‌ها...';
+
+  try {
+    // دریافت پست‌ها از جدید به قدیم
+    const { data: posts, error: postsError } = await supabaseClient
+      .from('community_posts')
+      .select('id, author_id, post_type, body, caption, media_path, created_at')
+      .order('created_at', { ascending: false });
+
+    if (postsError) throw postsError;
+
+    postsBox.replaceChildren();
+
+    if (!posts || posts.length === 0) {
+      postsBox.textContent = 'هنوز پستی منتشر نشده است.';
+      return;
+    }
+
+    const postIds = posts.map(post => post.id);
+    const authorIds = [...new Set(posts.map(post => post.author_id))];
+
+    // دریافت نام و عکس عمومی نویسندگان
+    const { data: authors, error: authorsError } =
+      await supabaseClient.rpc('get_community_post_authors', {
+        p_user_ids: authorIds
+      });
+
+    if (authorsError) throw authorsError;
+
+    const authorMap = new Map(
+      (authors || []).map(author => [author.user_id, author])
+    );
+
+    // دریافت عکس‌های آلبوم
+    const { data: mediaRows, error: mediaError } = await supabaseClient
+      .from('community_post_media')
+      .select('post_id, storage_path, position')
+      .in('post_id', postIds)
+      .order('position', { ascending: true });
+
+    if (mediaError) throw mediaError;
+
+    const mediaMap = new Map();
+
+    (mediaRows || []).forEach(item => {
+      if (!mediaMap.has(item.post_id)) {
+        mediaMap.set(item.post_id, []);
+      }
+
+      mediaMap.get(item.post_id).push(item.storage_path);
+    });
+
+    // ساخت لینک موقت برای فایل‌های خصوصی
+    const signedUrl = async (path) => {
+      if (!path) return null;
+
+      const { data, error } = await supabaseClient.storage
+        .from('community-media')
+        .createSignedUrl(path, 3600);
+
+      if (error) {
+        console.error('Media URL error:', error);
+        return null;
+      }
+
+      return data.signedUrl;
+    };
+
+    for (const post of posts) {
+      const author = authorMap.get(post.author_id);
+      const card = document.createElement('article');
+      card.className = 'community-post';
+
+      // سربرگ پست
+      const header = document.createElement('div');
+      header.className = 'community-post-header';
+
+      if (author?.avatar_url) {
+        const avatar = document.createElement('img');
+        avatar.src = author.avatar_url;
+        avatar.alt = 'Profile picture';
+        header.appendChild(avatar);
+      }
+
+      const authorInfo = document.createElement('div');
+
+      const name = document.createElement('strong');
+      name.textContent = author?.display_name || 'TRAPHOOD MEMBER';
+      authorInfo.appendChild(name);
+
+      const date = document.createElement('small');
+      date.textContent = new Date(post.created_at).toLocaleString();
+      date.style.display = 'block';
+      date.style.color = '#aaaab5';
+      date.style.marginTop = '4px';
+      authorInfo.appendChild(date);
+
+      header.appendChild(authorInfo);
+      card.appendChild(header);
+
+      // متن پست
+      const bodyText = post.body || post.caption || '';
+
+      if (bodyText) {
+        const body = document.createElement('div');
+        body.className = 'community-post-body';
+        body.textContent = bodyText;
+        card.appendChild(body);
+      }
+
+      // ویدیوی پست
+      if (post.post_type === 'video' && post.media_path) {
+        const url = await signedUrl(post.media_path);
+
+        if (url) {
+          const video = document.createElement('video');
+          video.className = 'community-media';
+          video.src = url;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+          card.appendChild(video);
+        }
+      }
+
+      // عکس‌های پست
+      if (post.post_type === 'image') {
+        let paths = mediaMap.get(post.id) || [];
+
+        if (paths.length === 0 && post.media_path) {
+          paths = [post.media_path];
+        }
+
+        if (paths.length > 0) {
+          const album = document.createElement('div');
+          album.className = 'community-album';
+
+          for (const path of paths) {
+            const url = await signedUrl(path);
+            if (!url) continue;
+
+            const image = document.createElement('img');
+            image.src = url;
+            image.alt = 'Community photo';
+            image.loading = 'lazy';
+            album.appendChild(image);
+          }
+
+          if (album.children.length > 0) {
+            card.appendChild(album);
+          }
+        }
+      }
+
+      postsBox.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error('Load community posts error:', error);
+    postsBox.textContent =
+      'دریافت پست‌ها ناموفق بود: ' + (error.message || 'خطای نامشخص');
+  }
+                                        } 
+  
+    
+    
+
+
+      
 async function refreshAccountUI(user) {
   const creatorNavBtn = document.getElementById('creatorNavBtn');
 const isCreator = user?.id === 'ce6a9b4c-bedb-4377-a9c3-b1383f3d7df3';
