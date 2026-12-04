@@ -511,6 +511,221 @@ header {
   }
 }
 
+/* TRAPHOOD — PREMIUM LAYOUT REDESIGN */
+
+/* Header */
+header {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at center, rgba(128,13,42,.22), transparent 65%),
+    linear-gradient(180deg, #151017, #08080b);
+}
+
+.logo {
+  font-size: clamp(38px, 9vw, 72px);
+  letter-spacing: .16em;
+}
+
+.tagline {
+  margin-top: 16px;
+  font-size: 10px;
+}
+
+/* Main layout */
+main {
+  max-width: 1080px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.page {
+  padding-bottom: 25px;
+}
+
+/* Home hero */
+.hero {
+  min-height: 510px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(167,25,61,.16);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  padding: 30px 15px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 7vw, 58px);
+  line-height: 1.35;
+  letter-spacing: .015em;
+  text-shadow: 0 8px 35px rgba(0,0,0,.5);
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #c9bbc1;
+  letter-spacing: .04em;
+}
+
+.eyebrow {
+  padding: 10px 18px;
+  letter-spacing: .18em;
+}
+
+/* Section headings */
+.section-head {
+  padding: 48px 0 25px;
+}
+
+.section-head h2 {
+  font-size: clamp(24px, 5vw, 37px);
+  letter-spacing: .015em;
+}
+
+/* Cards */
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 19px;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card h3 {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.card-top {
+  height: 3px;
+}
+
+/* Roster */
+.player {
+  min-height: 65px;
+  padding: 16px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #19131a, #100e13);
+}
+
+.player .rank {
+  width: 33px;
+  height: 33px;
+  flex-basis: 33px;
+  border-radius: 9px;
+}
+
+/* Forms */
+.field input,
+.field select,
+.account-form input {
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #0c0a10;
+}
+
+.action-btn {
+  min-height: 45px;
+  padding: 13px 22px;
+  border-radius: 11px;
+  letter-spacing: .04em;
+}
+
+/* Community */
+.community-post {
+  padding: 21px;
+  border-radius: 18px;
+}
+
+.community-post-header {
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.community-post-header img {
+  width: 48px;
+  height: 48px;
+}
+
+.community-post-body {
+  font-size: 16px;
+  line-height: 2.1;
+  padding: 8px 0;
+}
+
+.community-album {
+  gap: 9px;
+}
+
+.community-album img {
+  height: 190px;
+  border-radius: 12px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  bottom: 17px;
+  padding: 9px;
+  border-radius: 20px;
+}
+
+.nav-btn {
+  border-radius: 13px;
+  min-height: 58px;
+  font-size: 9px;
+}
+
+.nav-btn .ico {
+  font-size: 20px;
+}
+
+/* Footer */
+footer {
+  padding-top: 40px;
+  color: #82727a;
+}
+
+@media(max-width: 600px) {
+  main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .section-head {
+    padding-top: 35px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .community-album img {
+    height: 145px;
+  }
+
+  .card-body {
+    padding: 19px;
+  }
+}
+
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
