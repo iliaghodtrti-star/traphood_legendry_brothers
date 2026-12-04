@@ -1168,8 +1168,7 @@ document.getElementById('avatarForm').addEventListener('submit', async (e) => {
   await refreshAccountUI(user);
   accountMsg('عکس پروفایل با موفقیت تغییر کرد.');
 });
-
-// نمایش عمومی اعضا؛ فقط نام نمایشی و عکس
+// نمایش عمومی اعضا؛ نام، عکس و رتبه
 async function loadPublicMembers() {
   const membersBox = document.getElementById('publicMembers');
 
@@ -1187,9 +1186,28 @@ async function loadPublicMembers() {
     return;
   }
 
+  const showPage = (pageId) => {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.toggle('active', page.id === pageId);
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(button => {
+      button.classList.toggle('active', button.dataset.page === pageId);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const backButton = document.querySelector(
+    '#publicProfile [data-page="account"]'
+  );
+
+  backButton.onclick = () => showPage('account');
+
   data.forEach((member) => {
     const card = document.createElement('div');
     card.className = 'member-card';
+    card.style.cursor = 'pointer';
 
     if (member.avatar_url) {
       const avatar = document.createElement('img');
@@ -1199,9 +1217,40 @@ async function loadPublicMembers() {
       card.appendChild(avatar);
     }
 
+    const details = document.createElement('div');
+
     const name = document.createElement('strong');
     name.textContent = member.display_name;
-    card.appendChild(name);
+    details.appendChild(name);
+
+    const rank = document.createElement('small');
+    rank.textContent = member.role || 'Member';
+    rank.style.color = '#ff6474';
+    rank.style.display = 'block';
+    rank.style.marginTop = '5px';
+    details.appendChild(rank);
+
+    card.appendChild(details);
+
+    card.addEventListener('click', () => {
+      const profileAvatar = document.getElementById('publicProfileAvatar');
+
+      document.getElementById('publicProfileName').textContent =
+        member.display_name;
+
+      document.getElementById('publicProfileRole').textContent =
+        member.role || 'Member';
+
+      if (member.avatar_url) {
+        profileAvatar.src = member.avatar_url;
+        profileAvatar.hidden = false;
+      } else {
+        profileAvatar.removeAttribute('src');
+        profileAvatar.hidden = true;
+      }
+
+      showPage('publicProfile');
+    });
 
     membersBox.appendChild(card);
   });
