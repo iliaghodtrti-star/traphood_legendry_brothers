@@ -1076,6 +1076,158 @@ footer {
   outline: 1px solid #a7193d;
   outline-offset: 3px;
 }  
+
+/* TRAPHOOD — COMMUNITY PREMIUM DESIGN */
+
+/* Main Community Section */
+#communitySection {
+  margin-top: 42px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(167,25,61,.25);
+}
+
+#communitySection .section-head {
+  text-align: center;
+  margin: 25px 0;
+}
+
+#communitySection .section-head .kicker {
+  color: #d65b7c;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#communitySection .section-head h2 {
+  color: #fff;
+  font-size: clamp(23px, 6vw, 30px);
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px rgba(167,25,61,.3);
+}
+
+/* Community Cards */
+#communitySection .card {
+  background: linear-gradient(145deg, #19131b, #0d0b10);
+  border: 1px solid rgba(167,25,61,.32);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  margin-bottom: 20px;
+}
+
+#communitySection .card-top {
+  height: 5px;
+  background: linear-gradient(90deg, #690c27, #c02b50, #690c27);
+}
+
+#communitySection .card-body {
+  padding: 20px;
+}
+
+#communitySection h3 {
+  color: #f7edf2;
+  font-size: 19px;
+  margin-bottom: 17px;
+}
+
+/* Create Post Form */
+#communityPostForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#communityPostForm label {
+  color: #d77b96;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+#communityPostText {
+  width: 100%;
+  min-height: 125px;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 15px;
+  border-radius: 13px;
+  border: 1px solid rgba(167,25,61,.35);
+  background: #0b090e;
+  color: #fff;
+  font: inherit;
+  line-height: 1.8;
+  outline: none;
+}
+
+#communityPostText:focus {
+  border-color: #bd3157;
+  box-shadow: 0 0 0 3px rgba(167,25,61,.12);
+}
+
+#communityPostForm input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px dashed rgba(190,45,85,.5);
+  background: #100d13;
+  color: #d8cbd2;
+  font: inherit;
+}
+
+#communityPostForm .helper,
+#communitySection .helper {
+  color: #aaa1a8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Buttons */
+#communitySection .action-btn {
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid rgba(225,100,135,.45);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b51e49, #690c27);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 7px 20px rgba(128,13,42,.25);
+  transition: .2s ease;
+}
+
+#communitySection .action-btn:active {
+  transform: scale(.98);
+}
+
+/* Published Posts */
+#communityPosts .card {
+  margin-top: 16px;
+}
+
+#communityPosts .card-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Preserve hidden community elements */
+#communitySection [hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  #communitySection {
+    margin-top: 32px;
+  }
+
+  #communitySection .card-body {
+    padding: 16px;
+  }
+
+  #communitySection .section-head h2 {
+    font-size: 23px;
+  }
+}
   
   </style>
 
