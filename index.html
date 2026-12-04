@@ -1382,7 +1382,7 @@ async function loadCommunityPosts() {
         mediaMap.set(item.post_id, []);
       }
 
-      mediaMap.get(item.post_id).push(item.storage_path);
+    mediaMap.get(item.post_id).push(item.media_path);
     });
 
     // ساخت لینک موقت برای فایل‌های خصوصی
