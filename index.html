@@ -1236,8 +1236,7 @@ const accountMessage = document.getElementById('accountMessage');
     // آپلود فایل‌ها قبل از ثبت پست
     message.textContent = 'در حال آپلود فایل‌ها...';
 
-    
-for (const file of files) {
+    for (const file of files) {
   const extension = file.name.split('.').pop().toLowerCase();
 
   const mimeTypes = {
@@ -1270,19 +1269,16 @@ for (const file of files) {
   if (uploadError) throw uploadError;
 
   uploadedPaths.push(path);
-}
+    }
+
+  
+      
+
 
       
 
-if (uploadError) throw uploadError;
 
-uploadedPaths.push(path);
-
-      if (uploadError) throw uploadError;
-
-      uploadedPaths.push(path);
-    }
-
+      
     // ثبت پست با مسیر رسانه از همان ابتدا
     message.textContent = 'در حال ثبت پست...';
 
