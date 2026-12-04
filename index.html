@@ -1525,6 +1525,7 @@ document.getElementById('communityComposer').hidden = true;
   myProfile.hidden = false;
 document.getElementById('communityGuest').hidden = true;
 document.getElementById('communityFeed').hidden = false;
+  await loadCommunityPosts();
   // بررسی مجوز انتشار پست
 const { data: canPublish, error: publishError } =
   await supabaseClient.rpc('can_publish_community_posts');
