@@ -806,15 +806,23 @@ if (accessError) {
 }
 
 if (access !== true) {
-  await supabaseClient.auth.signOut();
   setHostView(false);
   showMessage(
     loginMessage,
-    'این حساب دسترسی Founder یا Host ندارد.',
+    'این حساب دسترسی Founder یا Co-Founder ندارد.',
     'error'
   );
   return;
-}
+  }
+  
+  
+  
+    
+    
+    
+
+  
+
 
 setHostView(true);
 showMessage(loginMessage, 'ورود موفق بود؛ در حال دریافت درخواست‌ها...', 'success');
