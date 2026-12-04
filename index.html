@@ -1486,6 +1486,20 @@ footer {
     flex-shrink: 0;
   }
 }
+
+/* FORCE SINGLE COLUMN ON MOBILE */
+@media screen and (max-width: 600px) {
+  #account .member-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+  }
+
+  #account .member-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
   
   </style>
 
