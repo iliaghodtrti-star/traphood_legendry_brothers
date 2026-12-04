@@ -1236,37 +1236,43 @@ const accountMessage = document.getElementById('accountMessage');
     // آپلود فایل‌ها قبل از ثبت پست
     message.textContent = 'در حال آپلود فایل‌ها...';
 
-    for (const file of files) {
-      const extension = file.name.split('.').pop().toLowerCase();
-      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+    
+for (const file of files) {
+  const extension = file.name.split('.').pop().toLowerCase();
 
-      const mimeTypes = {
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  png: 'image/png',
-  webp: 'image/webp',
-  gif: 'image/gif',
-  mp4: 'video/mp4',
-  webm: 'video/webm',
-  mov: 'video/quicktime'
-};
+  const mimeTypes = {
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    webp: 'image/webp',
+    gif: 'image/gif',
+    mp4: 'video/mp4',
+    webm: 'video/webm',
+    mov: 'video/quicktime'
+  };
 
-const extension = file.name.split('.').pop().toLowerCase();
-const contentType = mimeTypes[extension] || file.type;
+  const contentType = mimeTypes[extension] || file.type;
 
-if (!contentType.startsWith('image/') &&
-    !contentType.startsWith('video/')) {
-  throw new Error('فرمت فایل پشتیبانی نمی‌شود.');
+  if (!contentType.startsWith('image/') &&
+      !contentType.startsWith('video/')) {
+    throw new Error('فرمت فایل پشتیبانی نمی‌شود.');
+  }
+
+  const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+  const { error: uploadError } = await supabaseClient.storage
+    .from('community-media')
+    .upload(path, file, {
+      contentType: contentType,
+      upsert: false
+    });
+
+  if (uploadError) throw uploadError;
+
+  uploadedPaths.push(path);
 }
 
-const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
-
-const { error: uploadError } = await supabaseClient.storage
-  .from('community-media')
-  .upload(path, file, {
-    contentType,
-    upsert: false
-  });
+      
 
 if (uploadError) throw uploadError;
 
