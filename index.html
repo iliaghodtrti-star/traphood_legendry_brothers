@@ -726,6 +726,64 @@ footer {
   }
 }
 
+/* TRAPHOOD — CENTER MAIN NAVIGATION */
+
+.bottom-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  overflow: visible;
+}
+
+.nav-btn[data-page="leadership"] {
+  order: 3;
+  position: relative;
+  z-index: 2;
+  min-height: 76px;
+  margin-top: -19px;
+  border: 1px solid rgba(220, 95, 125, .55);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #a7193d, #690c27);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 4px rgba(14,11,16,.95),
+    0 7px 25px rgba(128,13,42,.45);
+  transform: scale(1.04);
+}
+
+.nav-btn[data-page="leadership"] .ico {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.nav-btn[data-page="leadership"].active {
+  background: linear-gradient(145deg, #c02b50, #800d2a);
+  color: white;
+  box-shadow:
+    0 0 0 4px rgba(14,11,16,.95),
+    0 0 25px rgba(181,31,67,.5);
+}
+
+.nav-btn[data-page="home"] { order: 1; }
+.nav-btn[data-page="players"] { order: 2; }
+.nav-btn[data-page="photos"] { order: 4; }
+.nav-btn[data-page="invite"] { order: 5; }
+#creatorNavBtn { order: 6; }
+
+.bottom-nav.creator-visible {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media(max-width:600px) {
+  .nav-btn[data-page="leadership"] {
+    min-height: 72px;
+    font-size: 9px;
+  }
+}
+
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
