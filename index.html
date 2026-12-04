@@ -1001,7 +1001,8 @@ async function refreshAccountUI(user) {
 const isCreator = user?.id === 'ce6a9b4c-bedb-4377-a9c3-b1383f3d7df3';
 
 creatorNavBtn.hidden = !isCreator;
-
+document.querySelector('.bottom-nav')
+  .classList.toggle('creator-visible', isCreator);
 
   if (!user) {
     accountAuth.hidden = false;
