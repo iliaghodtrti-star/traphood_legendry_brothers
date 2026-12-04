@@ -1361,7 +1361,29 @@ async function loadCommunityPosts() {
   }
 
   postsBox.textContent = 'در حال دریافت پست‌ها...';
+const { data: userData, error: userError } =
+  await supabaseClient.auth.getUser();
 
+if (userError) throw userError;
+
+const currentUser = userData?.user;
+
+let currentRole = null;
+
+if (currentUser) {
+  const { data: roleData, error: roleError } = await supabaseClient
+    .from('member_roles')
+    .select('role')
+    .eq('user_id', currentUser.id)
+    .maybeSingle();
+
+  if (roleError) throw roleError;
+
+  currentRole = roleData?.role || null;
+}
+
+const isPrivileged =
+  ['Founder', 'Co-Founder'].includes(currentRole);
   try {
     // دریافت پست‌ها از جدید به قدیم
     const { data: posts, error: postsError } = await supabaseClient
