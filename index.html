@@ -1228,6 +1228,188 @@ footer {
     font-size: 23px;
   }
 }
+
+/* ===== TRAPHOOD ACCOUNT PREMIUM DESIGN ===== */
+
+#account {
+  padding: 24px 18px 125px;
+}
+
+#account .section-title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+#account .section-title h2 {
+  color: #fff;
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 22px rgba(167, 25, 61, .35);
+}
+
+#account .section-title p {
+  color: #a99ba3;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#account .account-box {
+  background:
+    linear-gradient(145deg, rgba(35, 15, 25, .92), rgba(13, 12, 17, .98));
+  border: 1px solid rgba(167, 25, 61, .3);
+  border-radius: 22px;
+  padding: 23px 19px;
+  margin-bottom: 20px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .28);
+}
+
+#account .account-box h3 {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+  margin: 0 0 20px;
+}
+
+#account .account-form {
+  display: grid;
+  gap: 13px;
+}
+
+#account .account-form input:not([type="file"]) {
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  color: #fff;
+  background: #0b0a0f;
+  border: 1px solid rgba(167, 25, 61, .28);
+  border-radius: 13px;
+  outline: none;
+  font-size: 14px;
+  transition: .2s ease;
+}
+
+#account .account-form input:focus {
+  border-color: #c52b55;
+  box-shadow: 0 0 0 3px rgba(167, 25, 61, .13);
+}
+
+#account .account-form input::placeholder {
+  color: #827780;
+}
+
+#account .account-form input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  color: #bdb1b8;
+  background: #0b0a0f;
+  border: 1px dashed rgba(167, 25, 61, .5);
+  border-radius: 13px;
+}
+
+#account .account-form label {
+  color: #d8cbd1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#account .account-form .action-btn {
+  width: 100%;
+  min-height: 51px;
+  border-radius: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#account .account-box hr {
+  border: 0;
+  height: 1px;
+  margin: 25px 0;
+  background: linear-gradient(90deg, transparent, rgba(167,25,61,.55), transparent);
+}
+
+#account .profile-info {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 16px;
+  margin-bottom: 22px;
+  background: rgba(0, 0, 0, .25);
+  border: 1px solid rgba(167, 25, 61, .2);
+  border-radius: 17px;
+}
+
+#account .profile-avatar {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #a7193d;
+  box-shadow: 0 0 20px rgba(167, 25, 61, .3);
+}
+
+#account #myDisplayName {
+  color: #fff;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+#account .helper {
+  color: #a99da5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+#account .status-msg {
+  color: #d9cbd2;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#account .logout-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 22px;
+  color: #ff829b;
+  background: rgba(167, 25, 61, .1);
+  border: 1px solid rgba(200, 45, 80, .55);
+  border-radius: 13px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+#account .logout-btn:hover {
+  background: rgba(167, 25, 61, .25);
+}
+
+#account #publicMembers {
+  display: grid;
+  gap: 12px;
+}
+
+#account #publicMembers > * {
+  padding: 13px;
+  background: rgba(0, 0, 0, .24);
+  border: 1px solid rgba(167, 25, 61, .2);
+  border-radius: 14px;
+}
+
+@media (max-width: 480px) {
+  #account {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  #account .account-box {
+    padding: 19px 15px;
+    border-radius: 18px;
+  }
+}
   
   </style>
 
