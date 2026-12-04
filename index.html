@@ -1158,7 +1158,7 @@ if (!user) {
 
     document.getElementById('communityGuest').hidden = false;
     document.getElementById('communityFeed').hidden = true;
-
+document.getElementById('communityComposer').hidden = true;
     return;
 }
 
@@ -1166,6 +1166,12 @@ if (!user) {
   myProfile.hidden = false;
 document.getElementById('communityGuest').hidden = true;
 document.getElementById('communityFeed').hidden = false;
+  // بررسی مجوز انتشار پست
+const { data: canPublish, error: publishError } =
+  await supabaseClient.rpc('can_publish_community_posts');
+
+document.getElementById('communityComposer').hidden =
+  publishError || canPublish !== true;
   const { data, error } = await supabaseClient.rpc('get_my_profile');
 
   if (error || !data?.length) {
