@@ -1526,7 +1526,8 @@ async function loadCommunityPosts() {
     
 
 
-      
+document.getElementById('communityPostForm')
+  .addEventListener('submit', publishCommunityPost);      
 async function refreshAccountUI(user) {
   const creatorNavBtn = document.getElementById('creatorNavBtn');
 const isCreator = user?.id === 'ce6a9b4c-bedb-4377-a9c3-b1383f3d7df3';
