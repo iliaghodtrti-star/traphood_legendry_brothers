@@ -2335,6 +2335,90 @@ select {
     min-height: auto;
   }
 }
+
+/* =====================================
+   TRAPHOOD — PREMIUM MEMBER RANK PANEL
+===================================== */
+
+#creatorPanel .account-box {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  margin-top: 22px;
+  border: 1px solid rgba(164, 35, 65, 0.32);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top right, rgba(125, 15, 43, 0.17), transparent 55%),
+    linear-gradient(145deg, #171317, #0d0b0e 75%);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255,255,255,0.035);
+}
+
+#creatorPanel .account-box h3 {
+  margin: 0 0 9px;
+  color: #f5e9ec;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+#creatorPanel .account-box .helper {
+  color: #a99ba1;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+#loadCreatorMembers {
+  min-height: 46px;
+  padding: 0 23px;
+  border: 1px solid rgba(220, 65, 99, 0.48);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8e1838, #571025);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 0 7px 22px rgba(120, 15, 46, 0.25);
+  transition: 0.25s ease;
+}
+
+#loadCreatorMembers:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #b32650, #741631);
+  box-shadow: 0 10px 28px rgba(160, 25, 65, 0.35);
+}
+
+#creatorMembersList {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+#creatorMessage {
+  margin-top: 17px;
+  color: #d7a8b7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #creatorPanel .account-box {
+    padding: 19px 15px;
+    border-radius: 16px;
+  }
+
+  #creatorPanel .account-box h3 {
+    font-size: 16px;
+  }
+
+  #loadCreatorMembers {
+    width: 100%;
+  }
+}
   
   </style>
 
