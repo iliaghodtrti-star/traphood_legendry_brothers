@@ -1240,12 +1240,37 @@ const accountMessage = document.getElementById('accountMessage');
       const extension = file.name.split('.').pop().toLowerCase();
       const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
 
-      const { error: uploadError } = await supabaseClient.storage
-        .from('community-media')
-        .upload(path, file, {
-          contentType: file.type,
-          upsert: false
-        });
+      const mimeTypes = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+  mov: 'video/quicktime'
+};
+
+const extension = file.name.split('.').pop().toLowerCase();
+const contentType = mimeTypes[extension] || file.type;
+
+if (!contentType.startsWith('image/') &&
+    !contentType.startsWith('video/')) {
+  throw new Error('فرمت فایل پشتیبانی نمی‌شود.');
+}
+
+const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+const { error: uploadError } = await supabaseClient.storage
+  .from('community-media')
+  .upload(path, file, {
+    contentType,
+    upsert: false
+  });
+
+if (uploadError) throw uploadError;
+
+uploadedPaths.push(path);
 
       if (uploadError) throw uploadError;
 
