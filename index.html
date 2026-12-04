@@ -1480,6 +1480,66 @@ const isPrivileged =
       authorInfo.appendChild(date);
 
       header.appendChild(authorInfo);
+      // دکمه حذف پست
+if (
+  currentUser &&
+  (post.author_id === currentUser.id || isPrivileged)
+) {
+  const deleteBtn = document.createElement('button');
+  deleteBtn.textContent = 'حذف پست';
+  deleteBtn.className = 'community-delete-btn';
+  deleteBtn.type = 'button';
+
+  deleteBtn.addEventListener('click', async () => {
+    const confirmed = confirm('آیا از حذف این پست مطمئن هستی؟');
+    if (!confirmed) return;
+
+    deleteBtn.disabled = true;
+    deleteBtn.textContent = 'در حال حذف...';
+
+    try {
+      const paths = [
+        post.media_path,
+        ...(mediaMap.get(post.id) || [])
+      ].filter(Boolean);
+
+      const uniquePaths = [...new Set(paths)];
+
+      if (uniquePaths.length > 0) {
+        const { error: storageError } = await supabaseClient
+          .storage
+          .from('community-media')
+          .remove(uniquePaths);
+
+        if (storageError) throw storageError;
+      }
+
+      const { error: mediaDeleteError } = await supabaseClient
+        .from('community_post_media')
+        .delete()
+        .eq('post_id', post.id);
+
+      if (mediaDeleteError) throw mediaDeleteError;
+
+      const { error: postDeleteError } = await supabaseClient
+        .from('community_posts')
+        .delete()
+        .eq('id', post.id);
+
+      if (postDeleteError) throw postDeleteError;
+
+      card.remove();
+
+    } catch (error) {
+      console.error('Delete community post error:', error);
+      alert('حذف پست ناموفق بود: ' + (error.message || 'خطای نامشخص'));
+      deleteBtn.disabled = false;
+      deleteBtn.textContent = 'حذف پست';
+    }
+  });
+
+  header.appendChild(deleteBtn);
+}
       card.appendChild(header);
 
       // متن پست
