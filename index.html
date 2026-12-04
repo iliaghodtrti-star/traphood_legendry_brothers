@@ -1164,7 +1164,8 @@ if (!user) {
 
   accountAuth.hidden = true;
   myProfile.hidden = false;
-
+document.getElementById('communityGuest').hidden = true;
+document.getElementById('communityFeed').hidden = false;
   const { data, error } = await supabaseClient.rpc('get_my_profile');
 
   if (error || !data?.length) {
