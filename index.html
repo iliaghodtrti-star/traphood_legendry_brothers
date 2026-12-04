@@ -1357,7 +1357,7 @@ async function loadCommunityPosts() {
     // دریافت نام و عکس عمومی نویسندگان
     const { data: authors, error: authorsError } =
       await supabaseClient.rpc('get_community_post_authors', {
-        p_user_ids: authorIds
+        p_author_ids: authorIds
       });
 
     if (authorsError) throw authorsError;
