@@ -1298,7 +1298,7 @@ async function updateInviteAccess() {
 }
 
 document.getElementById('openAccountFromInvite').addEventListener('click', () => {
-  document.querySelector('[data-page="account"]').click();
+  document.getElementById('accountCircleBtn').click();
 });
 
 if (supabaseClient) {
