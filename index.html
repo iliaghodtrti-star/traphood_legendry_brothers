@@ -796,7 +796,13 @@ loginForm.addEventListener('submit', async (event) => {
 const { data: access, error: accessError } =
   await supabaseClient.rpc('is_host_or_creator');
 
-if (accessError) {
+  alert(JSON.stringify({
+  userId: data.user?.id,
+  access: access,
+  error: accessError?.message
+}));
+
+  if (accessError) {
   showMessage(
     loginMessage,
     'خطای بررسی دسترسی: ' + accessError.message,
