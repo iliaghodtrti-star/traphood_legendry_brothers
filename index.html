@@ -2090,6 +2090,251 @@ select {
 .card .helper {
   font-family: "Vazirmatn", Tahoma, sans-serif;
 }
+
+/* =====================================
+   TRAPHOOD — DATABASE MANAGEMENT
+   PREMIUM CONTROL CENTER
+===================================== */
+
+#databaseManagement {
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: 23px;
+  border: 1px solid rgba(167, 25, 61, .38);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(167,25,61,.18), transparent 42%),
+    linear-gradient(145deg, #171319, #0a090d);
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+  color: #fff;
+}
+
+#databaseManagement .database-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+#databaseManagement .database-kicker {
+  color: #c65a79;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+#databaseManagement .database-heading h3 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 950;
+  letter-spacing: .5px;
+}
+
+#databaseManagement .database-heading .helper {
+  margin: 0;
+  color: #aaa1a8;
+  font-size: 12px;
+  line-height: 2;
+}
+
+#databaseManagement .database-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(190,45,85,.4);
+  border-radius: 16px;
+  background: rgba(105,12,39,.2);
+  color: #e58ba3;
+  font-size: 27px;
+}
+
+/* STORAGE DISPLAY */
+#databaseManagement .database-usage {
+  margin-top: 22px;
+  padding: 19px;
+  border: 1px solid rgba(167,25,61,.25);
+  border-radius: 16px;
+  background: rgba(5,5,8,.55);
+}
+
+#databaseManagement .database-usage-top,
+#databaseManagement .database-usage-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#databaseManagement .database-usage-top span {
+  color: #b7aab2;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+#databaseManagement .database-usage-top strong {
+  color: #f0a0b6;
+  font-size: 17px;
+  font-weight: 950;
+}
+
+#databaseManagement .database-progress {
+  height: 11px;
+  margin: 18px 0 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #292128;
+}
+
+#databaseManagement #databaseProgressBar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #690c27, #c02d56);
+  box-shadow: 0 0 15px rgba(192,45,86,.4);
+  transition: width .5s ease;
+}
+
+#databaseManagement .database-usage-bottom {
+  color: #817780;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* CLEANUP CENTER */
+#databaseManagement .database-subtitle {
+  margin: 27px 0 15px;
+  color: #e8cbd5;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 1.5px;
+}
+
+#databaseManagement .database-cleanup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 13px;
+}
+
+#databaseManagement .database-cleanup-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(167,25,61,.25);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1b151b, #100e12);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+#databaseManagement .database-cleanup-card:hover {
+  border-color: rgba(190,45,85,.6);
+  transform: translateY(-2px);
+}
+
+#databaseManagement .database-card-icon {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #c44a6d;
+  font-size: 23px;
+}
+
+#databaseManagement .database-cleanup-card h4 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 950;
+}
+
+#databaseManagement .database-cleanup-card p {
+  min-height: 42px;
+  margin: 0 0 15px;
+  color: #a99da5;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+#databaseManagement .database-cleanup-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px;
+  border: 1px solid rgba(167,25,61,.3);
+  border-radius: 10px;
+  background: rgba(105,12,39,.18);
+  color: #d98ba2;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+/* PROTECTED DATA */
+#databaseManagement .database-protection {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(47,150,108,.25);
+  border-radius: 14px;
+  background: rgba(30,105,75,.09);
+}
+
+#databaseManagement .protection-icon {
+  font-size: 21px;
+}
+
+#databaseManagement .database-protection h4 {
+  margin: 0 0 7px;
+  color: #8bd5b0;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+#databaseManagement .database-protection p {
+  margin: 0;
+  color: #b7b0b7;
+  font-size: 11px;
+  line-height: 2;
+}
+
+#databaseManagement #databaseMessage {
+  margin-top: 17px;
+  color: #a99da5;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  #databaseManagement {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  #databaseManagement .database-heading h3 {
+    font-size: 16px;
+  }
+
+  #databaseManagement .database-icon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  #databaseManagement .database-cleanup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #databaseManagement .database-cleanup-card p {
+    min-height: auto;
+  }
+}
   
   </style>
 
