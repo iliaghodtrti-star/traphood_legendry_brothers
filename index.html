@@ -1369,7 +1369,7 @@ async function loadCommunityPosts() {
     // دریافت عکس‌های آلبوم
     const { data: mediaRows, error: mediaError } = await supabaseClient
       .from('community_post_media')
-      .select('post_id, storage_path, position')
+      .select('post_id, media_path, position')
       .in('post_id', postIds)
       .order('position', { ascending: true });
 
