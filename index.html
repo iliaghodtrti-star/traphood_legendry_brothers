@@ -1454,7 +1454,11 @@ document.getElementById('openAccountFromInvite').addEventListener('click', () =>
   document.getElementById('accountCircleBtn').click();
 });
 
-if (supabaseClient) {
+document.getElementById('communityLoginBtn').addEventListener('click', () => {
+  document.getElementById('accountCircleBtn').click();
+});  
+
+  if (supabaseClient) {
   supabaseClient.auth.onAuthStateChange(() => {
     setTimeout(updateInviteAccess, 0);
   });
