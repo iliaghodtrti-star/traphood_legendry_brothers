@@ -1151,11 +1151,16 @@ creatorNavBtn.hidden = !isCreator;
 document.querySelector('.bottom-nav')
   .classList.toggle('creator-visible', isCreator);
 
-  if (!user) {
+  
+if (!user) {
     accountAuth.hidden = false;
     myProfile.hidden = true;
+
+    document.getElementById('communityGuest').hidden = false;
+    document.getElementById('communityFeed').hidden = true;
+
     return;
-  }
+}
 
   accountAuth.hidden = true;
   myProfile.hidden = false;
