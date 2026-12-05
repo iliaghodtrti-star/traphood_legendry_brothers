@@ -2946,13 +2946,6 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
 
   if (target === 'creatorPanel') {
   loadCreatorDatabaseStats();
-    const msg = document.getElementById('databaseMessage');
-  const size = document.getElementById('databaseSize');
-
-  if (msg) msg.textContent = 'BUTTON CLICK DETECTED';
-  if (size) size.textContent = 'BUTTON CLICK DETECTED';
-
-  loadCreatorDatabaseStats();
   }
 
   window.scrollTo({top:0,behavior:"smooth"});
