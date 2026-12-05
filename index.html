@@ -2936,26 +2936,40 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
 async function loadCreatorDatabaseStats() {
-  if (!supabaseClient) {
-  document.getElementById('databaseMessage').textContent = 'SUPABASE CLIENT NOT INITIALIZED';
-  return;
-  }
-
-  const { data, error } = await supabaseClient.functions.invoke(
-    'creator-database-stats',
-    { method: 'GET' }
-  );
-
   const message = document.getElementById('databaseMessage');
 
-  if (error || !data?.connected) {
-  message.textContent = 'DATABASE ERROR: ' +
-    (error?.message || data?.error || 'Unknown error');
-  console.error('Creator Database Error:', error, data);
-  return;
+  if (!message) return;
+
+  message.textContent = 'CONNECTING TO DATABASE...';
+
+  if (!supabaseClient) {
+    message.textContent = 'ERROR: SUPABASE CLIENT NOT INITIALIZED';
+    return;
   }
-  
-  message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      'creator-database-stats',
+      { method: 'GET' }
+    );
+
+    if (error) {
+      message.textContent = 'ERROR: ' + error.message;
+      console.error('Database Function Error:', error);
+      return;
+    }
+
+    if (!data?.connected) {
+      message.textContent = 'ERROR: ' + (data?.error || 'Creator verification failed');
+      return;
+    }
+
+    message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
+
+  } catch (err) {
+    message.textContent = 'CONNECTION ERROR: ' + err.message;
+    console.error('Database Connection Error:', err);
+  }
 }
 
   
