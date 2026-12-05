@@ -2936,7 +2936,10 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
 async function loadCreatorDatabaseStats() {
-  if (!supabaseClient) return;
+  if (!supabaseClient) {
+  document.getElementById('databaseMessage').textContent = 'SUPABASE CLIENT NOT INITIALIZED';
+  return;
+  }
 
   const { data, error } = await supabaseClient.functions.invoke(
     'creator-database-stats',
