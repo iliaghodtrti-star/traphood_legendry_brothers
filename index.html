@@ -2984,7 +2984,10 @@ async function loadCreatorDatabaseStats() {
 const cleanupCommunityBtn = document.getElementById('cleanupCommunityBtn');
 const databaseMessage = document.getElementById('databaseMessage');
 
-if (cleanupCommunityBtn) {
+console.log('Cleanup button:', cleanupCommunityBtn);
+console.log('Database message:', databaseMessage);
+
+  if (cleanupCommunityBtn) {
   cleanupCommunityBtn.addEventListener('click', async () => {
     if (!supabaseClient) {
       databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
