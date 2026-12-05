@@ -3893,7 +3893,14 @@ document.getElementById('reviewCommunityCleanup')
       'This is only a preview.\nNO DATA WILL BE DELETED.\n\nContinue?'
     );
 
-    if (confirmed && message) {
+    if (confirmed) {
+  alert('REVIEW COMPLETE — NO DATA WAS DELETED');
+
+  if (message) {
+    message.textContent =
+      'REVIEW COMPLETE — NO DATA WAS DELETED';
+  }
+    }
       message.textContent =
         'REVIEW COMPLETE — NO DATA WAS DELETED';
     }
