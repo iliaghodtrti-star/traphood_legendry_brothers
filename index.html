@@ -2632,6 +2632,32 @@ opacity: 1;
 .cleanup-table-list {
   box-shadow: inset 0 0 18px rgba(120, 20, 45, 0.06);
 }
+
+/* CLEANUP CENTER — SYSTEM STATUS */
+
+.cleanup-system-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 auto 22px;
+  color: #a99ba0;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.cleanup-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c45b78;
+  box-shadow: 0 0 10px rgba(196, 91, 120, 0.7);
+}
+
+.cleanup-status-divider {
+  color: #76223b;
+}
   
   </style>
 
@@ -3089,6 +3115,14 @@ opacity: 1;
   <h3>DATABASE CLEANUP</h3>
   <p>ADVANCED DATA MANAGEMENT SYSTEM</p>
   <div class="cleanup-hero-line"></div>
+
+<div class="cleanup-system-status">
+  <span class="cleanup-status-dot"></span>
+  <span>SYSTEM READY</span>
+  <span class="cleanup-status-divider">/</span>
+  <span>DATABASE CONTROL ACTIVE</span>
+</div>
+
 </div>
 
 <div class="database-cleanup-grid">
