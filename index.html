@@ -2989,6 +2989,7 @@ console.log('Database message:', databaseMessage);
 
   if (cleanupCommunityBtn) {
   cleanupCommunityBtn.addEventListener('click', async () => {
+    databaseMessage.textContent = 'CLICK EVENT WORKS';
     if (!supabaseClient) {
       databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
       return;
