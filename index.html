@@ -2830,33 +2830,53 @@ opacity: 1;
     <div class="database-icon">▤</div>
   </div>
 
-  <!-- DATABASE USAGE -->
+  <!-- DATABASE STORAGE -->
   <div class="database-usage">
     <div class="database-usage-top">
       <span>DATABASE STORAGE</span>
-      <strong id="databaseSize">در انتظار اتصال</strong>
+      <strong id="databaseSize">در انتظار دریافت آمار</strong>
     </div>
 
     <div class="database-progress">
-      <div id="databaseProgressBar"></div>
+      <div id="databaseProgressBar" style="width:0%"></div>
     </div>
 
     <div class="database-usage-bottom">
-      <span>Used Storage</span>
-      <span>500 MB Capacity</span>
+      <span id="databaseUsedLabel">Used: --</span>
+      <span id="databaseCapacityLabel">Capacity: --</span>
+    </div>
+
+    <button type="button" class="database-cleanup-btn" id="refreshDatabaseStats">
+      REFRESH STORAGE
+    </button>
+  </div>
+
+  <!-- STORAGE BREAKDOWN -->
+  <h4 class="database-subtitle">STORAGE BREAKDOWN</h4>
+
+  <div class="database-cleanup-grid">
+    <div class="database-cleanup-card">
+      <h4>COMMUNITY DATA</h4>
+      <p>Posts, comments, likes and media</p>
+      <strong id="communityStorageSize">--</strong>
+    </div>
+
+    <div class="database-cleanup-card">
+      <h4>APPLICATION DATA</h4>
+      <p>Membership applications</p>
+      <strong id="applicationStorageSize">--</strong>
     </div>
   </div>
 
-  <!-- CLEANUP OPTIONS -->
+  <!-- CLEANUP CENTER -->
   <h4 class="database-subtitle">CLEANUP CENTER</h4>
 
   <div class="database-cleanup-grid">
-
     <div class="database-cleanup-card">
       <span class="database-card-icon">▣</span>
       <h4>COMMUNITY DATA</h4>
-      <p>مدیریت پست‌ها، نظرات و لایک‌ها</p>
-      <button type="button" class="database-cleanup-btn">
+      <p>مدیریت پست‌ها، رسانه‌ها، نظرات و لایک‌ها</p>
+      <button type="button" class="database-cleanup-btn" id="cleanupCommunityBtn">
         CLEANUP COMMUNITY
       </button>
     </div>
@@ -2865,14 +2885,13 @@ opacity: 1;
       <span class="database-card-icon">▤</span>
       <h4>APPLICATION DATA</h4>
       <p>مدیریت درخواست‌های عضویت</p>
-      <button type="button" class="database-cleanup-btn" disabled>
+      <button type="button" class="database-cleanup-btn" id="cleanupApplicationsBtn" disabled>
         CLEANUP APPLICATIONS
       </button>
     </div>
-
   </div>
 
-  <!-- PROTECTED DATA -->
+  <!-- PROTECTION -->
   <div class="database-protection">
     <span class="protection-icon">🔒</span>
     <div>
@@ -2882,7 +2901,7 @@ opacity: 1;
   </div>
 
   <p id="databaseMessage" class="status-msg">
-    DATABASE MANAGEMENT — NOT CONNECTED
+    DATABASE MANAGEMENT — WAITING FOR CONNECTION
   </p>
 
 </div>
