@@ -3876,7 +3876,11 @@ document.getElementById('closeCommunityCleanup')
   ?.addEventListener('click', () => {
     communityCleanupModal?.classList.remove('active');
   });
-
+communityCleanupModal?.addEventListener('click', (event) => {
+  if (event.target === communityCleanupModal) {
+    communityCleanupModal.classList.remove('active');
+  }
+});
 // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
