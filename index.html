@@ -2922,6 +2922,12 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
   const target=button.dataset.page;
   pages.forEach(page=>page.classList.toggle("active",page.id===target));
   buttons.forEach(item=>item.classList.toggle("active",item===button));
+
+  if (target === 'creatorPanel') {
+    console.log('CREATOR DATABASE CHECK STARTED');
+    loadCreatorDatabaseStats();
+  }
+
   window.scrollTo({top:0,behavior:"smooth"});
 }));
 
