@@ -2949,10 +2949,12 @@ async function loadCreatorDatabaseStats() {
   const message = document.getElementById('databaseMessage');
 
   if (error || !data?.connected) {
-    message.textContent = 'DATABASE CONNECTION FAILED';
-    return;
+  message.textContent = 'DATABASE ERROR: ' +
+    (error?.message || data?.error || 'Unknown error');
+  console.error('Creator Database Error:', error, data);
+  return;
   }
-
+  
   message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
 }
 
