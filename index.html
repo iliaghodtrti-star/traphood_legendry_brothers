@@ -2987,6 +2987,7 @@ const databaseMessage = document.getElementById('databaseMessage');
 
 if (cleanupCommunityBtn && databaseMessage) {
   cleanupCommunityBtn.addEventListener('click', async () => {
+    alert('CLEANUP CLICK WORKS');
     if (!supabaseClient) {
       databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
       return;
