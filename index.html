@@ -3066,6 +3066,60 @@ async function loadCreatorDatabaseStats() {
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
 
+// CLEANUP CENTER — LOAD TABLE COUNTS
+
+async function loadCleanupTableCounts() {
+  const message = document.getElementById('databaseMessage');
+
+  if (!supabaseClient) {
+    if (message) message.textContent = 'ERROR: DATABASE NOT CONNECTED';
+    return;
+  }
+
+  try {
+    if (message) message.textContent = 'LOADING CLEANUP DATA...';
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error('PLEASE SIGN IN FIRST');
+    }
+
+    const { data, error } = await supabaseClient.rpc(
+      'get_cleanup_table_counts'
+    );
+
+    if (error) throw error;
+
+    const countElements = {
+      cleanupPostsCount: data.community_posts,
+      cleanupMediaCount: data.community_post_media,
+      cleanupCommentsCount: data.community_comments,
+      cleanupPostLikesCount: data.community_post_likes,
+      cleanupCommentLikesCount: data.community_comment_likes,
+      cleanupApplicationsCount: data.membership_applications
+    };
+
+    Object.entries(countElements).forEach(([id, count]) => {
+      const element = document.getElementById(id);
+      if (element) {
+        element.textContent = Number(count).toLocaleString('en-US');
+      }
+    });
+
+    if (message) {
+      message.textContent = 'CLEANUP CENTER — DATA COUNTS UPDATED';
+    }
+
+  } catch (error) {
+    if (message) message.textContent = 'ERROR: ' + error.message;
+    console.error('Cleanup Counts Error:', error);
+  }
+}
+
 // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
