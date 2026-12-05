@@ -3881,7 +3881,24 @@ communityCleanupModal?.addEventListener('click', (event) => {
     communityCleanupModal.classList.remove('active');
   }
 });
-// DATABASE MANAGEMENT — NEW SYSTEM
+
+  // COMMUNITY CLEANUP REVIEW
+
+document.getElementById('reviewCommunityCleanup')
+  ?.addEventListener('click', () => {
+
+    const message = document.getElementById('databaseMessage');
+
+    const confirmed = window.confirm(
+      'This is only a preview.\nNO DATA WILL BE DELETED.\n\nContinue?'
+    );
+
+    if (confirmed && message) {
+      message.textContent =
+        'REVIEW COMPLETE — NO DATA WAS DELETED';
+    }
+  });
+  // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
 const databaseSize = document.getElementById('databaseSize');
