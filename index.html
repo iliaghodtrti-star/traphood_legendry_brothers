@@ -2954,8 +2954,6 @@ async function loadCreatorDatabaseStats() {
 
   try {
     const { data, error } = await supabaseClient.functions.invoke(
-     const { data: sessionData } = await supabaseClient.auth.getSession();
-console.log('CREATOR SESSION:', !!sessionData.session); 
       'creator-database-stats',
       { method: 'GET' }
     );
