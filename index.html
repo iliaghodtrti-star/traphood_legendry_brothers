@@ -2949,6 +2949,8 @@ async function loadCreatorDatabaseStats() {
 document.getElementById('creatorNavBtn')?.addEventListener('click', () => {
   loadCreatorDatabaseStats();
 });  
+  console.log('CREATOR DATABASE CHECK STARTED');
+  
   const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
 const showMessage = (el, message, kind='') => { el.textContent=message; el.className='status-msg show '+kind; };
