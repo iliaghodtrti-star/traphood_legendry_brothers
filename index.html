@@ -2926,7 +2926,8 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
   buttons.forEach(item=>item.classList.toggle("active",item===button));
 
   if (target === 'creatorPanel') {
-  const msg = document.getElementById('databaseMessage');
+  loadCreatorDatabaseStats();
+    const msg = document.getElementById('databaseMessage');
   const size = document.getElementById('databaseSize');
 
   if (msg) msg.textContent = 'BUTTON CLICK DETECTED';
