@@ -2992,8 +2992,9 @@ async function loadCreatorDatabaseStats() {
     }
 
     if (databaseCapacityLabel) {
-      databaseCapacityLabel.textContent =
-        'Remaining: ' + remaining.toFixed(2) + ' MB';
+    databaseCapacityLabel.textContent =
+  'Remaining: ' + remaining.toFixed(2) + ' MB (' +
+  (100 - percent).toFixed(2) + '%)';  
     }
 
     if (databaseProgressBar) {
