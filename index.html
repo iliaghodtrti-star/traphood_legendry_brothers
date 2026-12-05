@@ -2951,22 +2951,6 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
   window.scrollTo({top:0,behavior:"smooth"});
 }));
 
-  
-
-
-// Supabase-backed application form and host dashboard.
-const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
-const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
-
-// DATABASE MANAGEMENT — NEW SYSTEM
-
-const databaseMessage = document.getElementById('databaseMessage');
-const databaseSize = document.getElementById('databaseSize');
-const databaseProgressBar = document.getElementById('databaseProgressBar');
-const databaseUsedLabel = document.getElementById('databaseUsedLabel');
-const databaseCapacityLabel = document.getElementById('databaseCapacityLabel');
-const communityStorageSize = document.getElementById('communityStorageSize');
-const applicationStorageSize = document.getElementById('applicationStorageSize');
 
 async function loadCreatorDatabaseStats() {
   if (!databaseMessage) return;
@@ -2990,61 +2974,57 @@ async function loadCreatorDatabaseStats() {
       throw new Error(data?.error || 'Creator verification failed');
     }
 
-    // Storage display will be connected to real usage data later.
-    databaseMessage.textContent = 'DATABASE CONNECTED — STORAGE DATA PENDING';
+    const used = Number(data.used_mb);
+    const capacity = Number(data.capacity_mb);
+    const remaining = Number(data.remaining_mb);
+    const percent = Number(data.used_percent);
+
+    if (![used, capacity, remaining, percent].every(Number.isFinite)) {
+      throw new Error('Invalid storage statistics');
+    }
+
+    if (databaseSize) {
+      databaseSize.textContent = used.toFixed(2) + ' MB';
+    }
+
+    if (databaseUsedLabel) {
+      databaseUsedLabel.textContent = 'Used: ' + used.toFixed(2) + ' MB';
+    }
+
+    if (databaseCapacityLabel) {
+      databaseCapacityLabel.textContent =
+        'Remaining: ' + remaining.toFixed(2) + ' MB';
+    }
+
+    if (databaseProgressBar) {
+      databaseProgressBar.style.width =
+        Math.min(100, Math.max(0, percent)) + '%';
+    }
+
+    databaseMessage.textContent =
+      'DATABASE CONNECTED — STORAGE UPDATED';
+
   } catch (error) {
     databaseMessage.textContent = 'ERROR: ' + error.message;
-    console.error('Database Management:', error);
+    console.error('Database Storage Error:', error);
   }
 }
+  
 
-// REFRESH STORAGE
-document.getElementById('refreshDatabaseStats')?.addEventListener('click', () => {
-  loadCreatorDatabaseStats();
-});
 
-// COMMUNITY ACCESS CHECK — NO DELETION
-document.getElementById('cleanupCommunityBtn')?.addEventListener('click', async (event) => {
-  const button = event.currentTarget;
+// Supabase-backed application form and host dashboard.
+const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
+const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
 
-  if (!supabaseClient) {
-    if (databaseMessage) databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
-    return;
-  }
+// DATABASE MANAGEMENT — NEW SYSTEM
 
-  button.disabled = true;
-
-  if (databaseMessage) {
-    databaseMessage.textContent = 'VERIFYING CREATOR ACCESS...';
-  }
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabaseClient.auth.getSession();
-
-    if (sessionError || !sessionData.session) {
-      throw new Error('PLEASE SIGN IN FIRST');
-    }
-
-    const { data, error } = await supabaseClient.functions.invoke(
-      'cleanup-community',
-      { method: 'POST' }
-    );
-
-    if (error) throw error;
-
-    if (!data?.success) {
-      throw new Error(data?.message || 'Access verification failed');
-    }
-
-    databaseMessage.textContent = 'CREATOR VERIFIED — NO DATA DELETED';
-  } catch (error) {
-    databaseMessage.textContent = 'ERROR: ' + error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
-
+const databaseMessage = document.getElementById('databaseMessage');
+const databaseSize = document.getElementById('databaseSize');
+const databaseProgressBar = document.getElementById('databaseProgressBar');
+const databaseUsedLabel = document.getElementById('databaseUsedLabel');
+const databaseCapacityLabel = document.getElementById('databaseCapacityLabel');
+const communityStorageSize = document.getElementById('communityStorageSize');
+const applicationStorageSize = document.getElementById('applicationStorageSize');
 
       
   
