@@ -3842,6 +3842,41 @@ async function loadCleanupTableCounts() {
   }
 }
 
+// COMMUNITY CLEANUP MODAL
+
+const communityCleanupModal =
+  document.getElementById('communityCleanupModal');
+
+document.getElementById('cleanupCommunityBtn')
+  ?.addEventListener('click', async () => {
+
+    await loadCleanupTableCounts();
+
+    const countMap = {
+      modalPostsCount: 'cleanupPostsCount',
+      modalMediaCount: 'cleanupMediaCount',
+      modalCommentsCount: 'cleanupCommentsCount',
+      modalPostLikesCount: 'cleanupPostLikesCount',
+      modalCommentLikesCount: 'cleanupCommentLikesCount'
+    };
+
+    Object.entries(countMap).forEach(([modalId, sourceId]) => {
+      const source = document.getElementById(sourceId);
+      const target = document.getElementById(modalId);
+
+      if (source && target) {
+        target.textContent = source.textContent;
+      }
+    });
+
+    communityCleanupModal?.classList.add('active');
+  });
+
+document.getElementById('closeCommunityCleanup')
+  ?.addEventListener('click', () => {
+    communityCleanupModal?.classList.remove('active');
+  });
+
 // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
