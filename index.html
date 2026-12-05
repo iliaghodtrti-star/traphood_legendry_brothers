@@ -2924,8 +2924,13 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
   buttons.forEach(item=>item.classList.toggle("active",item===button));
 
   if (target === 'creatorPanel') {
-    console.log('CREATOR DATABASE CHECK STARTED');
-    loadCreatorDatabaseStats();
+  const message = document.getElementById('databaseMessage');
+
+  if (message) {
+    message.textContent = 'CONNECTING TO DATABASE...';
+  }
+
+  loadCreatorDatabaseStats();
   }
 
   window.scrollTo({top:0,behavior:"smooth"});
