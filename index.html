@@ -2998,6 +2998,117 @@ opacity: 1;
     transition: none;
   }
 }
+
+/* COMMUNITY CLEANUP MODAL */
+
+.cleanup-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(9px);
+}
+
+.cleanup-modal.active {
+  display: flex;
+}
+
+.cleanup-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  color: #eee;
+  background:
+    radial-gradient(circle at top right, rgba(130,20,48,.22), transparent 55%),
+    linear-gradient(145deg, #191115, #080808);
+  border: 1px solid rgba(165,45,72,.45);
+  border-radius: 16px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.7);
+}
+
+.cleanup-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cleanup-modal-header button {
+  width: 34px;
+  height: 34px;
+  color: #e9a0b1;
+  background: rgba(165,45,72,.13);
+  border: 1px solid rgba(165,45,72,.3);
+  border-radius: 8px;
+  font-size: 22px;
+}
+
+.cleanup-modal-content h3 {
+  margin: 22px 0 8px;
+  color: #f4e7eb;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.cleanup-modal-content > p {
+  color: #a99ba0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cleanup-modal-counts {
+  margin-top: 20px;
+  padding: 12px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(165,45,72,.25);
+  border-radius: 10px;
+}
+
+.cleanup-modal-counts div {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 4px;
+  color: #c9bfc2;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  font-size: 12px;
+}
+
+.cleanup-modal-counts div:last-child {
+  border-bottom: none;
+}
+
+.cleanup-modal-counts strong {
+  color: #e9a0b1;
+}
+
+.cleanup-warning {
+  margin: 18px 0;
+  padding: 12px;
+  color: #e2a2b1;
+  background: rgba(165,45,72,.1);
+  border: 1px solid rgba(165,45,72,.25);
+  border-radius: 8px;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: .7px;
+}
+
+#reviewCommunityCleanup {
+  width: 100%;
+  min-height: 46px;
+  color: white;
+  background: linear-gradient(110deg,#4d1024,#8e1d3b);
+  border: 1px solid rgba(220,120,145,.35);
+  border-radius: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
   
   </style>
 
