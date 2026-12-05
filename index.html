@@ -2929,7 +2929,24 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
 // Supabase-backed application form and host dashboard.
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
-const form = document.getElementById('applicationForm');
+async function loadCreatorDatabaseStats() {
+  if (!supabaseClient) return;
+
+  const { data, error } = await supabaseClient.functions.invoke(
+    'creator-database-stats',
+    { method: 'GET' }
+  );
+
+  const message = document.getElementById('databaseMessage');
+
+  if (error || !data?.connected) {
+    message.textContent = 'DATABASE CONNECTION FAILED';
+    return;
+  }
+
+  message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
+}
+  const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
 const showMessage = (el, message, kind='') => { el.textContent=message; el.className='status-msg show '+kind; };
 form.addEventListener('submit', async (event) => {
