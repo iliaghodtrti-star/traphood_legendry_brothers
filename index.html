@@ -2697,6 +2697,27 @@ opacity: 1;
   font-size: 9px;
   letter-spacing: 1.2px;
 }
+
+/* CLEANUP CENTER — CARD LIGHT DIVIDER */
+
+.database-cleanup-card .cleanup-table-list {
+  position: relative;
+}
+
+.database-cleanup-card .cleanup-table-list::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 0 auto 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #bd526e,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(189, 82, 110, 0.45);
+}
   
   </style>
 
