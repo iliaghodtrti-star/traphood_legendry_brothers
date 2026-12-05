@@ -2924,15 +2924,7 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
   pages.forEach(page=>page.classList.toggle("active",page.id===target));
   buttons.forEach(item=>item.classList.toggle("active",item===button));
 
-  if (target === 'creatorPanel') {
-  const message = document.getElementById('databaseMessage');
-
-  if (message) {
-    message.textContent = 'CONNECTING TO DATABASE...';
-  }
-
-  loadCreatorDatabaseStats();
-  }
+  
 
   window.scrollTo({top:0,behavior:"smooth"});
 }));
