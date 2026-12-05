@@ -2981,15 +2981,12 @@ async function loadCreatorDatabaseStats() {
   }
 }
 // COMMUNITY CLEANUP — SAFE ACCESS TEST
+
 const cleanupCommunityBtn = document.getElementById('cleanupCommunityBtn');
 const databaseMessage = document.getElementById('databaseMessage');
 
-console.log('Cleanup button:', cleanupCommunityBtn);
-console.log('Database message:', databaseMessage);
-
-  if (cleanupCommunityBtn) {
+if (cleanupCommunityBtn && databaseMessage) {
   cleanupCommunityBtn.addEventListener('click', async () => {
-    databaseMessage.textContent = 'CLICK EVENT WORKS';
     if (!supabaseClient) {
       databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
       return;
@@ -2999,19 +2996,23 @@ console.log('Database message:', databaseMessage);
     databaseMessage.textContent = 'VERIFYING CREATOR ACCESS...';
 
     try {
-      const { data: sessionData } = await supabaseClient.auth.getSession();
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
 
-      if (!sessionData.session) {
+      if (sessionError || !sessionData.session) {
         databaseMessage.textContent = 'PLEASE SIGN IN FIRST';
         return;
       }
 
-      const { data, error } = await supabaseClient.rpc('cleanup_community');
+      const { data, error } = await supabaseClient.functions.invoke(
+        'cleanup-community',
+        { method: 'POST' }
+      );
 
       if (error) throw error;
 
       databaseMessage.textContent = data?.success
-        ? 'CREATOR VERIFIED — SAFE TEST SUCCESSFUL'
+        ? 'CREATOR VERIFIED — EDGE FUNCTION CONNECTED'
         : 'ACCESS VERIFICATION FAILED';
 
     } catch (error) {
@@ -3022,6 +3023,7 @@ console.log('Database message:', databaseMessage);
     }
   });
 }
+
   
   const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
