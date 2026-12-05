@@ -2964,17 +2964,26 @@ document.getElementById('accountCircleBtn').addEventListener('click', () => {
 // Supabase-backed application form and host dashboard.
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
+
+// DATABASE MANAGEMENT — NEW SYSTEM
+
+const databaseMessage = document.getElementById('databaseMessage');
+const databaseSize = document.getElementById('databaseSize');
+const databaseProgressBar = document.getElementById('databaseProgressBar');
+const databaseUsedLabel = document.getElementById('databaseUsedLabel');
+const databaseCapacityLabel = document.getElementById('databaseCapacityLabel');
+const communityStorageSize = document.getElementById('communityStorageSize');
+const applicationStorageSize = document.getElementById('applicationStorageSize');
+
 async function loadCreatorDatabaseStats() {
-  const message = document.getElementById('databaseMessage');
-
-  if (!message) return;
-
-  message.textContent = 'CONNECTING TO DATABASE...';
+  if (!databaseMessage) return;
 
   if (!supabaseClient) {
-    message.textContent = 'ERROR: SUPABASE CLIENT NOT INITIALIZED';
+    databaseMessage.textContent = 'ERROR: SUPABASE CLIENT NOT INITIALIZED';
     return;
   }
+
+  databaseMessage.textContent = 'LOADING DATABASE STORAGE...';
 
   try {
     const { data, error } = await supabaseClient.functions.invoke(
@@ -2982,69 +2991,69 @@ async function loadCreatorDatabaseStats() {
       { method: 'GET' }
     );
 
-    if (error) {
-      message.textContent = 'ERROR: ' + error.message;
-      console.error('Database Function Error:', error);
-      return;
-    }
+    if (error) throw error;
 
     if (!data?.connected) {
-      message.textContent = 'ERROR: ' + (data?.error || 'Creator verification failed');
-      return;
+      throw new Error(data?.error || 'Creator verification failed');
     }
 
-    message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
-
-  } catch (err) {
-    message.textContent = 'CONNECTION ERROR: ' + err.message;
-    console.error('Database Connection Error:', err);
+    // Storage display will be connected to real usage data later.
+    databaseMessage.textContent = 'DATABASE CONNECTED — STORAGE DATA PENDING';
+  } catch (error) {
+    databaseMessage.textContent = 'ERROR: ' + error.message;
+    console.error('Database Management:', error);
   }
 }
-// COMMUNITY CLEANUP — SAFE ACCESS TEST
 
-const cleanupCommunityBtn = document.getElementById('cleanupCommunityBtn');
-const databaseMessage = document.getElementById('databaseMessage');
+// REFRESH STORAGE
+document.getElementById('refreshDatabaseStats')?.addEventListener('click', () => {
+  loadCreatorDatabaseStats();
+});
 
-if (cleanupCommunityBtn && databaseMessage) {
-  cleanupCommunityBtn.addEventListener('click', async () => {
-    alert('CLEANUP CLICK WORKS');
-    if (!supabaseClient) {
-      databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
-      return;
-    }
+// COMMUNITY ACCESS CHECK — NO DELETION
+document.getElementById('cleanupCommunityBtn')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
 
-    cleanupCommunityBtn.disabled = true;
+  if (!supabaseClient) {
+    if (databaseMessage) databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
+    return;
+  }
+
+  button.disabled = true;
+
+  if (databaseMessage) {
     databaseMessage.textContent = 'VERIFYING CREATOR ACCESS...';
+  }
 
-    try {
-      const { data: sessionData, error: sessionError } =
-        await supabaseClient.auth.getSession();
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-      if (sessionError || !sessionData.session) {
-        databaseMessage.textContent = 'PLEASE SIGN IN FIRST';
-        return;
-      }
-
-      const { data, error } = await supabaseClient.functions.invoke(
-        'cleanup-community',
-        { method: 'POST' }
-      );
-
-      if (error) throw error;
-
-      databaseMessage.textContent = data?.success
-        ? 'CREATOR VERIFIED — EDGE FUNCTION CONNECTED'
-        : 'ACCESS VERIFICATION FAILED';
-
-    } catch (error) {
-      databaseMessage.textContent = 'ERROR: ' + error.message;
-      console.error('Community Cleanup Error:', error);
-    } finally {
-      cleanupCommunityBtn.disabled = false;
+    if (sessionError || !sessionData.session) {
+      throw new Error('PLEASE SIGN IN FIRST');
     }
-  });
-}
 
+    const { data, error } = await supabaseClient.functions.invoke(
+      'cleanup-community',
+      { method: 'POST' }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error(data?.message || 'Access verification failed');
+    }
+
+    databaseMessage.textContent = 'CREATOR VERIFIED — NO DATA DELETED';
+  } catch (error) {
+    databaseMessage.textContent = 'ERROR: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+      
   
   const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
