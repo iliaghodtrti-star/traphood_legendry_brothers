@@ -3881,8 +3881,7 @@ communityCleanupModal?.addEventListener('click', (event) => {
     communityCleanupModal.classList.remove('active');
   }
 });
-
-  // COMMUNITY CLEANUP REVIEW
+// COMMUNITY CLEANUP REVIEW
 
 document.getElementById('reviewCommunityCleanup')
   ?.addEventListener('click', () => {
@@ -3894,17 +3893,15 @@ document.getElementById('reviewCommunityCleanup')
     );
 
     if (confirmed) {
-  alert('REVIEW COMPLETE — NO DATA WAS DELETED');
+      alert('REVIEW COMPLETE — NO DATA WAS DELETED');
 
-  if (message) {
-    message.textContent =
-      'REVIEW COMPLETE — NO DATA WAS DELETED';
-  }
-    }
-      message.textContent =
-        'REVIEW COMPLETE — NO DATA WAS DELETED';
+      if (message) {
+        message.textContent =
+          'REVIEW COMPLETE — NO DATA WAS DELETED';
+      }
     }
   });
+  
   // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
