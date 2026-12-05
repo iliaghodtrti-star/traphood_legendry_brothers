@@ -2946,6 +2946,9 @@ async function loadCreatorDatabaseStats() {
 
   message.textContent = 'CREATOR VERIFIED — DATABASE CONNECTED';
 }
+document.getElementById('creatorNavBtn')?.addEventListener('click', () => {
+  loadCreatorDatabaseStats();
+});  
   const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
 const showMessage = (el, message, kind='') => { el.textContent=message; el.className='status-msg show '+kind; };
