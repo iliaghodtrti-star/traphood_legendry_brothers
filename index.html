@@ -2868,28 +2868,46 @@ opacity: 1;
     </div>
   </div>
 
-  <!-- CLEANUP CENTER -->
-  <h4 class="database-subtitle">CLEANUP CENTER</h4>
+  
+<!-- CLEANUP CENTER -->
+<h4 class="database-subtitle">CLEANUP CENTER</h4>
 
-  <div class="database-cleanup-grid">
-    <div class="database-cleanup-card">
-      <span class="database-card-icon">▣</span>
-      <h4>COMMUNITY DATA</h4>
-      <p>مدیریت پست‌ها، رسانه‌ها، نظرات و لایک‌ها</p>
-      <button type="button" class="database-cleanup-btn" id="cleanupCommunityBtn">
-        CLEANUP COMMUNITY
-      </button>
+<div class="database-cleanup-grid">
+
+  <div class="database-cleanup-card">
+    <span class="database-card-icon">▣</span>
+    <h4>COMMUNITY DATA</h4>
+    <p>مدیریت پست‌ها، رسانه‌ها، نظرات و لایک‌ها</p>
+
+    <div class="cleanup-table-list">
+      <div>Posts <strong id="cleanupPostsCount">--</strong></div>
+      <div>Media <strong id="cleanupMediaCount">--</strong></div>
+      <div>Comments <strong id="cleanupCommentsCount">--</strong></div>
+      <div>Post Likes <strong id="cleanupPostLikesCount">--</strong></div>
+      <div>Comment Likes <strong id="cleanupCommentLikesCount">--</strong></div>
     </div>
 
-    <div class="database-cleanup-card">
-      <span class="database-card-icon">▤</span>
-      <h4>APPLICATION DATA</h4>
-      <p>مدیریت درخواست‌های عضویت</p>
-      <button type="button" class="database-cleanup-btn" id="cleanupApplicationsBtn" disabled>
-        CLEANUP APPLICATIONS
-      </button>
-    </div>
+    <button type="button" class="database-cleanup-btn" id="cleanupCommunityBtn">
+      MANAGE COMMUNITY
+    </button>
   </div>
+
+  <div class="database-cleanup-card">
+    <span class="database-card-icon">▤</span>
+    <h4>APPLICATION DATA</h4>
+    <p>مدیریت درخواست‌های عضویت</p>
+
+    <div class="cleanup-table-list">
+      <div>Membership Applications <strong id="cleanupApplicationsCount">--</strong></div>
+    </div>
+
+    <button type="button" class="database-cleanup-btn" id="cleanupApplicationsBtn" disabled>
+      MANAGE APPLICATIONS
+    </button>
+  </div>
+
+</div>
+<!-- END CLEANUP CENTER -->
 
   <!-- PROTECTION -->
   <div class="database-protection">
