@@ -2980,7 +2980,44 @@ async function loadCreatorDatabaseStats() {
     console.error('Database Connection Error:', err);
   }
 }
+// COMMUNITY CLEANUP — SAFE ACCESS TEST
+const cleanupCommunityBtn = document.getElementById('cleanupCommunityBtn');
+const databaseMessage = document.getElementById('databaseMessage');
 
+if (cleanupCommunityBtn) {
+  cleanupCommunityBtn.addEventListener('click', async () => {
+    if (!supabaseClient) {
+      databaseMessage.textContent = 'ERROR: DATABASE NOT CONNECTED';
+      return;
+    }
+
+    cleanupCommunityBtn.disabled = true;
+    databaseMessage.textContent = 'VERIFYING CREATOR ACCESS...';
+
+    try {
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+
+      if (!sessionData.session) {
+        databaseMessage.textContent = 'PLEASE SIGN IN FIRST';
+        return;
+      }
+
+      const { data, error } = await supabaseClient.rpc('cleanup_community');
+
+      if (error) throw error;
+
+      databaseMessage.textContent = data?.success
+        ? 'CREATOR VERIFIED — SAFE TEST SUCCESSFUL'
+        : 'ACCESS VERIFICATION FAILED';
+
+    } catch (error) {
+      databaseMessage.textContent = 'ERROR: ' + error.message;
+      console.error('Community Cleanup Error:', error);
+    } finally {
+      cleanupCommunityBtn.disabled = false;
+    }
+  });
+}
   
   const form = document.getElementById('applicationForm');
 const formMessage = document.getElementById('formMessage');
