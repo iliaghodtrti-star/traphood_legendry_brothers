@@ -4905,7 +4905,7 @@ commentsButton.addEventListener('click', async () => {
 
     const { data, error } = await supabaseClient
       .from('community_comments')
-      .select('id, body, created_at')
+      .select('id, content, created_at')
       .eq('post_id', post.id)
       .order('created_at', { ascending: true });
 
@@ -4926,7 +4926,7 @@ commentsButton.addEventListener('click', async () => {
       item.className = 'community-comment';
 
       const text = document.createElement('p');
-      text.textContent = comment.body;
+      text.textContent = comment.content;
 
       const date = document.createElement('small');
       date.textContent = new Date(comment.created_at).toLocaleString();
