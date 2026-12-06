@@ -4379,6 +4379,107 @@ if (supabaseClient) {
   });
 }
 
+// ===== PHOTO UPLOAD =====
+
+const photoUploadForm = document.getElementById('photoUploadForm');
+const photoUploadMessage = document.getElementById('photoUploadMessage');
+const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+
+photoUploadForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!supabaseClient) return;
+
+  const file = document.getElementById('photoFile').files[0];
+  const caption = document.getElementById('photoCaption').value.trim();
+
+  if (!file || !caption) {
+    photoUploadMessage.textContent = 'SELECT AN IMAGE AND ENTER A CAPTION';
+    return;
+  }
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    photoUploadMessage.textContent = 'ONLY JPG, PNG AND WEBP ARE ALLOWED';
+    return;
+  }
+
+  if (file.size > 1024 * 1024) {
+    photoUploadMessage.textContent = 'IMAGE MUST BE UNDER 1 MB';
+    return;
+  }
+
+  uploadPhotoBtn.disabled = true;
+  photoUploadMessage.textContent = 'UPLOADING...';
+
+  let uploadedPath = null;
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+
+    if (!user) throw new Error('PLEASE SIGN IN');
+
+    const { data: isHost, error: roleError } =
+      await supabaseClient.rpc('is_host_or_creator');
+
+    if (roleError) throw roleError;
+    if (isHost !== true) throw new Error('NOT AUTHORIZED');
+
+    const extension = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp'
+    }[file.type];
+
+    const filePath =
+      user.id + '/' + Date.now() + '.' + extension;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from('traphood-photos')
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    uploadedPath = filePath;
+
+    const { error: insertError } = await supabaseClient
+      .from('photos_gallery')
+      .insert({
+        image_path: filePath,
+        caption: caption,
+        created_by: user.id
+      });
+
+    if (insertError) throw insertError;
+
+    photoUploadForm.reset();
+    photoUploadMessage.textContent = 'PHOTO ADDED SUCCESSFULLY';
+
+    await loadPhotosGallery();
+
+  } catch (error) {
+    console.error('Photo upload error:', error);
+
+    if (uploadedPath) {
+      await supabaseClient.storage
+        .from('traphood-photos')
+        .remove([uploadedPath]);
+    }
+
+    photoUploadMessage.textContent = 'UPLOAD FAILED: ' + error.message;
+
+  } finally {
+    uploadPhotoBtn.disabled = false;
+  }
+});
+
 // CLEANUP CENTER — LOAD TABLE COUNTS
 
 async function loadCleanupTableCounts() {
