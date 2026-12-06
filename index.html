@@ -3902,6 +3902,12 @@ document.getElementById('reviewCommunityCleanup')
     );
 
     if (confirmed) {
+     const cleanupButton =
+  document.getElementById('executeCommunityCleanup');
+
+if (cleanupButton) {
+  cleanupButton.disabled = false;
+} 
       alert('REVIEW COMPLETE — NO DATA WAS DELETED');
 
       if (message) {
