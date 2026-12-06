@@ -4420,6 +4420,49 @@ async function loadPhotosGallery() {
       caption.textContent = photo.caption;
 
       card.append(image, caption);
+      image.style.cursor = 'zoom-in';
+
+image.addEventListener('click', () => {
+  let lightbox = document.getElementById('photoLightbox');
+
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.id = 'photoLightbox';
+    lightbox.className = 'photo-lightbox';
+    lightbox.hidden = true;
+
+    const fullImage = document.createElement('img');
+    fullImage.id = 'photoLightboxImage';
+
+    const closeButton = document.createElement('button');
+    closeButton.className = 'photo-lightbox-close';
+    closeButton.type = 'button';
+    closeButton.textContent = '×';
+    closeButton.setAttribute('aria-label', 'Close image');
+
+    lightbox.append(fullImage, closeButton);
+    document.body.appendChild(lightbox);
+
+    closeButton.addEventListener('click', () => {
+      lightbox.hidden = true;
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.hidden = true;
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        lightbox.hidden = true;
+      }
+    });
+  }
+
+  document.getElementById('photoLightboxImage').src = image.src;
+  lightbox.hidden = false;
+});
       photosGallery.appendChild(card);
     });
 
