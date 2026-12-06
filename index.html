@@ -4761,7 +4761,44 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
     setHostView(false);
   }
 });
+// ===== INVITE CONTROL =====
 
+const openInviteBtn = document.getElementById('openInviteBtn');
+const closeInviteBtn = document.getElementById('closeInviteBtn');
+const inviteControlMessage = document.getElementById('inviteControlMessage');
+
+async function changeInviteStatus(isOpen) {
+  openInviteBtn.disabled = true;
+  closeInviteBtn.disabled = true;
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      'set_invite_status',
+      { p_open: isOpen }
+    );
+
+    if (error) throw error;
+
+    inviteControlMessage.textContent = data
+      ? 'INVITE IS NOW OPEN'
+      : 'INVITE IS NOW CLOSED';
+
+    inviteControlMessage.className = 'status-msg show success';
+
+    await updateInviteAccess();
+
+  } catch (error) {
+    console.error('Invite control error:', error);
+    inviteControlMessage.textContent = 'FAILED: ' + error.message;
+    inviteControlMessage.className = 'status-msg show error';
+  } finally {
+    openInviteBtn.disabled = false;
+    closeInviteBtn.disabled = false;
+  }
+}
+
+openInviteBtn.addEventListener('click', () => changeInviteStatus(true));
+closeInviteBtn.addEventListener('click', () => changeInviteStatus(false));
   // ===== TRAPHOOD ACCOUNT SYSTEM =====
 
 const accountAuth = document.getElementById('accountAuth');
