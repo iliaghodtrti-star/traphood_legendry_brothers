@@ -4851,7 +4851,15 @@ const isPrivileged =
 
     const postIds = posts.map(post => post.id);
     const authorIds = [...new Set(posts.map(post => post.author_id))];
+// دریافت پروفایل عمومی اعضا
+const { data: publicProfiles, error: profilesError } =
+  await supabaseClient.rpc('get_public_member_profiles');
 
+if (profilesError) throw profilesError;
+
+publicProfileMap = new Map(
+  (publicProfiles || []).map(member => [member.user_id, member])
+);
     // دریافت نام و عکس عمومی نویسندگان
     const { data: authors, error: authorsError } =
       await supabaseClient.rpc('get_community_post_authors', {
