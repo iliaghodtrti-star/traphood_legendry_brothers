@@ -5182,6 +5182,18 @@ async function deleteComment(comment) {
         new Date(reply.created_at).toLocaleString();
 
       replyItem.append(quote, replyText, replyDate);
+   if (canDeleteComment(reply)) {
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'DELETE';
+  deleteButton.className = 'community-delete-btn';
+
+  deleteButton.addEventListener('click', () => {
+    deleteComment(reply);
+  });
+
+  replyItem.appendChild(deleteButton);
+   }   
       repliesList.appendChild(replyItem);
     });
 
