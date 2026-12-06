@@ -4100,10 +4100,51 @@ opacity: 1;
   
   
   
-  <section class="page" id="photos">
-    <div class="section-head"><div class="kicker">Moments & memories</div><h2>PHOTOS</h2></div>
-    <div class="card"><div class="card-top"></div><div class="card-body"><p class="note">Your family photos will appear here. Send the pictures whenever you're ready.</p></div></div>
-  </section>
+  
+<section class="page" id="photos">
+  <div class="section-head">
+    <div class="kicker">Moments & memories</div>
+    <h2>PHOTOS</h2>
+  </div>
+
+  <!-- فقط Founder و Co-Founder -->
+  <div id="photosAdmin" class="photos-admin" hidden>
+    <button type="button" id="openPhotoManager" class="primary-btn">
+      MANAGE PHOTOS
+    </button>
+  </div>
+
+  <!-- گالری عمومی -->
+  <div id="photosGallery" class="photos-gallery"></div>
+
+  <div id="photosEmpty" class="card" hidden>
+    <div class="card-body">
+      <p class="note">NO PHOTOS YET</p>
+    </div>
+  </div>
+
+  <!-- پنل مدیریت، فقط برای مدیران -->
+  <div id="photoManager" class="card" hidden>
+    <div class="card-top"></div>
+    <div class="card-body">
+      <h3>ADD PHOTO</h3>
+
+      <form id="photoUploadForm">
+        <input id="photoFile" type="file"
+          accept="image/jpeg,image/png,image/webp" required>
+
+        <input id="photoCaption" type="text"
+          maxlength="200" placeholder="Photo caption" required>
+
+        <button type="submit" class="primary-btn" id="uploadPhotoBtn">
+          ADD TO GALLERY
+        </button>
+
+        <p id="photoUploadMessage" class="status-msg"></p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 <footer>TRAPHOOD · LEGENDARY BROTHERS</footer>
 <nav class="bottom-nav" aria-label="Main navigation">
