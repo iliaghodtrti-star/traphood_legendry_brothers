@@ -4291,6 +4291,94 @@ async function loadCreatorDatabaseStats() {
 const hasSupabaseConfig = window.TRAPHOOD_SUPABASE_URL && window.TRAPHOOD_SUPABASE_ANON_KEY && !window.TRAPHOOD_SUPABASE_URL.startsWith('YOUR_') && !window.TRAPHOOD_SUPABASE_ANON_KEY.startsWith('YOUR_');
 const supabaseClient = (hasSupabaseConfig && window.supabase) ? window.supabase.createClient(window.TRAPHOOD_SUPABASE_URL, window.TRAPHOOD_SUPABASE_ANON_KEY) : null;
 
+// ===== TRAPHOOD PHOTOS GALLERY =====
+
+const photosGallery = document.getElementById('photosGallery');
+const photosEmpty = document.getElementById('photosEmpty');
+const photosAdmin = document.getElementById('photosAdmin');
+const photoManager = document.getElementById('photoManager');
+
+async function loadPhotosGallery() {
+  if (!supabaseClient) return;
+
+  photosGallery.textContent = 'LOADING PHOTOS...';
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('photos_gallery')
+      .select('id, image_path, caption, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    photosGallery.replaceChildren();
+
+    if (!data || data.length === 0) {
+      photosEmpty.hidden = false;
+      return;
+    }
+
+    photosEmpty.hidden = true;
+
+    data.forEach(photo => {
+      const card = document.createElement('article');
+      card.className = 'photo-card';
+
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      image.alt = photo.caption || 'TRAPHOOD photo';
+
+      const { data: imageData } = supabaseClient.storage
+        .from('traphood-photos')
+        .getPublicUrl(photo.image_path);
+
+      image.src = imageData.publicUrl;
+
+      const caption = document.createElement('p');
+      caption.textContent = photo.caption;
+
+      card.append(image, caption);
+      photosGallery.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error('Photos gallery error:', error);
+    photosGallery.textContent = 'FAILED TO LOAD PHOTOS';
+  }
+}
+
+async function updatePhotosAdminAccess() {
+  if (!supabaseClient) return;
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      'is_host_or_creator'
+    );
+
+    if (error) throw error;
+
+    photosAdmin.hidden = data !== true;
+
+  } catch (error) {
+    photosAdmin.hidden = true;
+    console.error('Photos access error:', error);
+  }
+}
+
+document.getElementById('openPhotoManager')
+  ?.addEventListener('click', () => {
+    photoManager.hidden = !photoManager.hidden;
+  });
+
+if (supabaseClient) {
+  loadPhotosGallery();
+  updatePhotosAdminAccess();
+
+  supabaseClient.auth.onAuthStateChange(() => {
+    setTimeout(updatePhotosAdminAccess, 0);
+  });
+}
+
 // CLEANUP CENTER — LOAD TABLE COUNTS
 
 async function loadCleanupTableCounts() {
