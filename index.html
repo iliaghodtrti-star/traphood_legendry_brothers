@@ -6804,6 +6804,23 @@ creatorLoadButton.addEventListener('click', async () => {
   creatorStatus(data.length + ' members loaded.');
 });
 
+// ===== TRAPHOOD WELCOME SCREEN =====
+
+const welcomeScreen = document.getElementById('welcomeScreen');
+const enterTraphood = document.getElementById('enterTraphood');
+
+function closeWelcomeScreen() {
+  welcomeScreen.hidden = true;
+}
+
+enterTraphood.addEventListener('click', closeWelcomeScreen);
+
+welcomeScreen.addEventListener('click', (event) => {
+  if (event.target === welcomeScreen) {
+    closeWelcomeScreen();
+  }
+});
+
 </script>
 </body>
 </html>
