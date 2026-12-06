@@ -5184,7 +5184,29 @@ async function deleteComment(comment) {
   mainComments.forEach(comment => {
     const item = document.createElement('div');
     item.className = 'community-comment';
+const commentAuthor = publicProfileMap.get(comment.author_id);
 
+const commentAuthorName = document.createElement('button');
+commentAuthorName.type = 'button';
+commentAuthorName.textContent =
+  commentAuthor?.display_name || 'TRAPHOOD MEMBER';
+
+commentAuthorName.style.cssText = `
+  background: none;
+  border: none;
+  color: #e27ca1;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+`;
+
+if (commentAuthor) {
+  commentAuthorName.addEventListener('click', () => {
+    openPublicProfile(commentAuthor);
+  });
+}
+
+commentBox.appendChild(commentAuthorName);
     const text = document.createElement('p');
     text.textContent = comment.content;
 
