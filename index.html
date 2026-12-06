@@ -3916,24 +3916,13 @@ if (cleanupButton) {
       }
     }
   });
-  // COMMUNITY CLEANUP BUTTON — SUPABASE RPC
+  // COMMUNITY CLEANUP BUTTON — SAFE TEST
 
 document.getElementById('executeCommunityCleanup')
   ?.addEventListener('click', async () => {
 
-    const button = document.getElementById(
-      'executeCommunityCleanup'
-    );
-
+    const button = document.getElementById('executeCommunityCleanup');
     const message = document.getElementById('databaseMessage');
-
-    const confirmed = window.confirm(
-      'FINAL WARNING!\n\n' +
-      'All 5 community tables will be permanently cleaned.\n\n' +
-      'Do you want to continue?'
-    );
-
-    if (!confirmed) return;
 
     if (!supabaseClient) {
       alert('DATABASE NOT CONNECTED');
@@ -3943,46 +3932,36 @@ document.getElementById('executeCommunityCleanup')
     button.disabled = true;
 
     if (message) {
-      message.textContent = 'CLEANUP IN PROGRESS...';
+      message.textContent = 'CHECKING COMMUNITY DATA...';
     }
 
     try {
       const { data, error } = await supabaseClient.rpc(
-        'cleanup_community'
+        'get_cleanup_table_counts'
       );
 
       if (error) throw error;
 
-      if (!data || !data.success) {
-        throw new Error('CLEANUP FAILED');
-      }
-
-      await loadCleanupTableCounts();
-
-      const deleted = data.deleted || {};
-
       if (message) {
         message.textContent =
-          'CLEANUP COMPLETE — POSTS: ' + (deleted.posts ?? 0) +
-          ' / MEDIA: ' + (deleted.media ?? 0) +
-          ' / COMMENTS: ' + (deleted.comments ?? 0) +
-          ' / POST LIKES: ' + (deleted.post_likes ?? 0) +
-          ' / COMMENT LIKES: ' + (deleted.comments_likes ?? 0);
+          'SAFE TEST COMPLETE — POSTS: ' + data.community_posts +
+          ' / MEDIA: ' + data.community_post_media +
+          ' / COMMENTS: ' + data.community_comments +
+          ' / POST LIKES: ' + data.community_post_likes +
+          ' / COMMENT LIKES: ' + data.community_comment_likes;
       }
 
-      alert('COMMUNITY CLEANUP COMPLETED');
+      alert('SAFE TEST COMPLETE — NO DATA DELETED');
 
     } catch (error) {
       if (message) {
-        message.textContent = 'CLEANUP ERROR: ' + error.message;
+        message.textContent = 'TEST ERROR: ' + error.message;
       }
 
-      console.error('Cleanup Error:', error);
-
-    } finally {
-      button.disabled = true;
+      console.error('Safe Test Error:', error);
     }
   });
+      
  
   // DATABASE MANAGEMENT — NEW SYSTEM
 
