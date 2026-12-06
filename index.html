@@ -3916,21 +3916,72 @@ if (cleanupButton) {
       }
     }
   });
-  // COMMUNITY CLEANUP BUTTON
+  // COMMUNITY CLEANUP BUTTON — SUPABASE RPC
 
 document.getElementById('executeCommunityCleanup')
   ?.addEventListener('click', async () => {
 
+    const button = document.getElementById(
+      'executeCommunityCleanup'
+    );
+
+    const message = document.getElementById('databaseMessage');
+
     const confirmed = window.confirm(
-      'WARNING!\n\n' +
-      'You are about to clean all 5 community tables.\n' +
-      'This action cannot be undone.\n\n' +
-      'Continue?'
+      'FINAL WARNING!\n\n' +
+      'All 5 community tables will be permanently cleaned.\n\n' +
+      'Do you want to continue?'
     );
 
     if (!confirmed) return;
 
-    alert('CLEANUP ENDPOINT IS NOT CONNECTED YET.');
+    if (!supabaseClient) {
+      alert('DATABASE NOT CONNECTED');
+      return;
+    }
+
+    button.disabled = true;
+
+    if (message) {
+      message.textContent = 'CLEANUP IN PROGRESS...';
+    }
+
+    try {
+      const { data, error } = await supabaseClient.rpc(
+        'cleanup_community'
+      );
+
+      if (error) throw error;
+
+      if (!data || !data.success) {
+        throw new Error('CLEANUP FAILED');
+      }
+
+      await loadCleanupTableCounts();
+
+      const deleted = data.deleted || {};
+
+      if (message) {
+        message.textContent =
+          'CLEANUP COMPLETE — POSTS: ' + (deleted.posts ?? 0) +
+          ' / MEDIA: ' + (deleted.media ?? 0) +
+          ' / COMMENTS: ' + (deleted.comments ?? 0) +
+          ' / POST LIKES: ' + (deleted.post_likes ?? 0) +
+          ' / COMMENT LIKES: ' + (deleted.comments_likes ?? 0);
+      }
+
+      alert('COMMUNITY CLEANUP COMPLETED');
+
+    } catch (error) {
+      if (message) {
+        message.textContent = 'CLEANUP ERROR: ' + error.message;
+      }
+
+      console.error('Cleanup Error:', error);
+
+    } finally {
+      button.disabled = true;
+    }
   });
  
   // DATABASE MANAGEMENT — NEW SYSTEM
