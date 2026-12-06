@@ -5581,7 +5581,7 @@ document.getElementById('avatarForm').addEventListener('submit', async (e) => {
 async function loadPublicMembers() {
   const membersBox = document.getElementById('publicMembers');
 
-  const { data, error } = await supabaseClient.rpc('get_public_member_roles');
+  const { data, error } = await supabaseClient.rpc('get_public_member_profiles');
 
   membersBox.replaceChildren();
 
