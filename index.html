@@ -4775,7 +4775,31 @@ document.getElementById('communityPostForm')
 
 
 // ===== LOAD COMMUNITY POSTS =====
+function openPublicProfile(member) {
+  if (!member) return;
 
+  const avatar = document.getElementById('publicProfileAvatar');
+
+  document.getElementById('publicProfileName').textContent =
+    member.display_name || 'TRAPHOOD MEMBER';
+
+  document.getElementById('publicProfileRole').textContent =
+    member.role || 'Member';
+
+  if (member.avatar_url) {
+    avatar.src = member.avatar_url;
+    avatar.hidden = false;
+  } else {
+    avatar.removeAttribute('src');
+    avatar.hidden = true;
+  }
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.toggle('active', page.id === 'publicProfile');
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 async function loadCommunityPosts() {
   const postsBox = document.getElementById('communityPosts');
 
