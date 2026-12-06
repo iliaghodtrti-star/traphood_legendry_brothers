@@ -6804,22 +6804,26 @@ creatorLoadButton.addEventListener('click', async () => {
   creatorStatus(data.length + ' members loaded.');
 });
 
+
 // ===== TRAPHOOD WELCOME SCREEN =====
 
-const welcomeScreen = document.getElementById('welcomeScreen');
-const enterTraphood = document.getElementById('enterTraphood');
+document.addEventListener('DOMContentLoaded', () => {
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const enterTraphood = document.getElementById('enterTraphood');
 
-function closeWelcomeScreen() {
-  welcomeScreen.hidden = true;
-}
+  if (!welcomeScreen || !enterTraphood) return;
 
-enterTraphood.addEventListener('click', closeWelcomeScreen);
+  enterTraphood.addEventListener('click', () => {
+    welcomeScreen.hidden = true;
+  });
 
-welcomeScreen.addEventListener('click', (event) => {
-  if (event.target === welcomeScreen) {
-    closeWelcomeScreen();
-  }
+  welcomeScreen.addEventListener('click', (event) => {
+    if (event.target === welcomeScreen) {
+      welcomeScreen.hidden = true;
+    }
+  });
 });
+
 
 </script>
 </body>
