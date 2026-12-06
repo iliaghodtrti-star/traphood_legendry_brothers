@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 
+
   
   
 
@@ -3253,6 +3254,73 @@ opacity: 1;
 
 .community-comment-form[hidden] {
   display: none;
+}
+
+/* Community comments layout fix */
+
+.community-comments-list {
+  direction: rtl;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.community-comment {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.community-comment > p {
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.community-comment > small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.community-reply-btn {
+  display: inline-block;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+}
+
+.community-comment-form {
+  width: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.community-comment-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  direction: rtl;
+  text-align: right;
+}
+
+.community-comment-form button {
+  align-self: flex-start;
+}
+
+.community-reply {
+  margin: 12px 0 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.community-reply-quote {
+  direction: rtl;
+  text-align: right;
+}
+
+.community-comments-section {
+  padding-bottom: 20px;
 }
   
   </style>
