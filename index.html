@@ -5577,10 +5577,12 @@ commentForm.addEventListener('submit', async (event) => {
 commentsSection.append(commentsButton, commentsList, commentForm);
 card.appendChild(commentsSection);
       
-      postsFragment.appendChild(card);
+     postsFragment.appendChild(card);
     }
 
-  } catch (error) {
+    postsBox.replaceChildren(postsFragment);
+
+  } catch (error) { 
     console.error('Load community posts error:', error);
     postsBox.textContent =
       'دریافت پست‌ها ناموفق بود: ' + (error.message || 'خطای نامشخص');
