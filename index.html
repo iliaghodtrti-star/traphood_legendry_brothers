@@ -4894,7 +4894,61 @@ commentsButton.addEventListener('click', async () => {
     });
   }
 });
+// ===== ADD COMMENT FORM =====
 
+const commentForm = document.createElement('form');
+commentForm.className = 'community-comment-form';
+
+const commentInput = document.createElement('textarea');
+commentInput.placeholder = 'Write a comment...';
+commentInput.maxLength = 1000;
+commentInput.required = true;
+
+const commentSubmit = document.createElement('button');
+commentSubmit.type = 'submit';
+commentSubmit.textContent = 'SEND';
+
+commentForm.append(commentInput, commentSubmit);
+
+commentForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const body = commentInput.value.trim();
+  if (!body) return;
+
+  commentSubmit.disabled = true;
+
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData.user) {
+      alert('برای ارسال نظر ابتدا وارد حساب شو.');
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from('community_comments')
+      .insert({
+        post_id: post.id,
+        author_id: userData.user.id,
+        body
+      });
+
+    if (error) throw error;
+
+    commentInput.value = '';
+    commentsList.hidden = false;
+    commentsButton.click();
+
+  } catch (error) {
+    alert('ارسال نظر ناموفق بود: ' + error.message);
+  } finally {
+    commentSubmit.disabled = false;
+  }
+});
 commentsSection.append(commentsButton, commentsList);
 card.appendChild(commentsSection);
       
