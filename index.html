@@ -3461,6 +3461,38 @@ opacity: 1;
     transition: none !important;
   }
 }
+
+/* ===== TRAPHOOD REACTION ICON & COUNTER ===== */
+
+.community-reaction-btn {
+  font-size: 13px;
+  gap: 8px;
+  min-width: 62px;
+}
+
+.reaction-emoji {
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.reaction-count {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #d9b8c7;
+  min-width: 9px;
+  text-align: center;
+}
+
+.community-reaction-btn.active .reaction-count {
+  color: #ffffff;
+}
+
+.community-reaction-btn:hover .reaction-emoji {
+  transform: scale(1.18);
+}
  
   </style>
 
