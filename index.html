@@ -3534,7 +3534,52 @@ opacity: 1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
- 
+.photos-admin {
+  margin: 18px 0;
+  text-align: center;
+}
+
+#photoManager {
+  margin-top: 16px;
+  border: 1px solid #6f2947;
+  background: linear-gradient(145deg, #1c1018, #100b0f);
+}
+
+#photoUploadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#photoUploadForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #513044;
+  border-radius: 8px;
+  background: #100b0f;
+  color: #fff;
+  font-family: inherit;
+}
+
+#photoUploadForm input[type="file"] {
+  font-size: 12px;
+}
+
+#photoUploadForm button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.photo-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  border-color: #9c365d;
+} 
+  
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
