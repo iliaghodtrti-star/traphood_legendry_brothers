@@ -3164,7 +3164,49 @@ opacity: 1;
   color: #999;
   font-size: 10px;
 }  
- 
+/* ===== COMMENT FORM ===== */
+
+.community-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.community-comment-form textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #100b0e;
+  color: #fff;
+  border: 1px solid #502035;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.community-comment-form textarea:focus {
+  border-color: #a52b55;
+}
+
+.community-comment-form button {
+  align-self: flex-end;
+  background: #651a38;
+  color: #fff;
+  border: 1px solid #963052;
+  border-radius: 7px;
+  padding: 9px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.community-comment-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+} 
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
