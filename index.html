@@ -4916,9 +4916,25 @@ const isPrivileged =
 
       const authorInfo = document.createElement('div');
 
-      const name = document.createElement('strong');
-      name.textContent = author?.display_name || 'TRAPHOOD MEMBER';
-      authorInfo.appendChild(name);
+      const name = document.createElement('button');
+name.type = 'button';
+name.textContent = author?.display_name || 'TRAPHOOD MEMBER';
+name.style.cssText = `
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+`;
+
+const profile = publicProfileMap.get(post.author_id);
+
+if (profile) {
+  name.addEventListener('click', () => openPublicProfile(profile));
+}
+
+authorInfo.appendChild(name);
 
       const date = document.createElement('small');
       date.textContent = new Date(post.created_at).toLocaleString();
