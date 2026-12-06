@@ -3493,6 +3493,47 @@ opacity: 1;
 .community-reaction-btn:hover .reaction-emoji {
   transform: scale(1.18);
 }
+
+.photos-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.photo-card {
+  overflow: hidden;
+  background: #160d12;
+  border: 1px solid #39212d;
+  border-radius: 12px;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.photo-card p {
+  color: #e3c5d2;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.photos-admin {
+  margin-top: 15px;
+}
+
+@media (min-width: 700px) {
+  .photos-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
  
   </style>
 
