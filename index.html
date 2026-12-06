@@ -4976,7 +4976,7 @@ commentForm.addEventListener('submit', async (event) => {
       .insert({
         post_id: post.id,
         author_id: userData.user.id,
-        body
+        content: body
       });
 
     if (error) throw error;
