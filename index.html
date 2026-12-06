@@ -4872,8 +4872,10 @@ const isPrivileged =
 
     if (postsError) throw postsError;
 
-    postsBox.replaceChildren();
-
+if (!postsBox.querySelector('.community-post')) {
+  postsBox.replaceChildren();
+}
+    
     if (!posts || posts.length === 0) {
       postsBox.textContent = 'هنوز پستی منتشر نشده است.';
       return;
