@@ -4786,7 +4786,63 @@ if (
           }
         }
       }
+// ===== COMMENTS BUTTON =====
 
+const commentsSection = document.createElement('div');
+commentsSection.className = 'community-comments-section';
+
+const commentsButton = document.createElement('button');
+commentsButton.type = 'button';
+commentsButton.className = 'community-comments-btn';
+commentsButton.textContent = 'COMMENTS';
+
+const commentsList = document.createElement('div');
+commentsList.className = 'community-comments-list';
+commentsList.hidden = true;
+
+commentsButton.addEventListener('click', async () => {
+  commentsList.hidden = !commentsList.hidden;
+
+  if (!commentsList.hidden) {
+    commentsList.textContent = 'در حال دریافت نظرات...';
+
+    const { data, error } = await supabaseClient
+      .from('community_comments')
+      .select('id, body, created_at')
+      .eq('post_id', post.id)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      commentsList.textContent = 'دریافت نظرات ناموفق بود.';
+      return;
+    }
+
+    commentsList.replaceChildren();
+
+    if (!data || data.length === 0) {
+      commentsList.textContent = 'هنوز نظری ثبت نشده است.';
+      return;
+    }
+
+    data.forEach(comment => {
+      const item = document.createElement('div');
+      item.className = 'community-comment';
+
+      const text = document.createElement('p');
+      text.textContent = comment.body;
+
+      const date = document.createElement('small');
+      date.textContent = new Date(comment.created_at).toLocaleString();
+
+      item.append(text, date);
+      commentsList.appendChild(item);
+    });
+  }
+});
+
+commentsSection.append(commentsButton, commentsList);
+card.appendChild(commentsSection);
+      
       postsBox.appendChild(card);
     }
 
