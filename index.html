@@ -5217,7 +5217,17 @@ const updateReactionButtons = (rows) => {
       reaction => reaction.reaction_key === emoji
     ).length;
 
-    button.textContent = `${emoji} ${count}`;
+    button.replaceChildren();
+
+const emojiIcon = document.createElement('span');
+emojiIcon.className = 'reaction-emoji';
+emojiIcon.textContent = emoji;
+
+const countLabel = document.createElement('span');
+countLabel.className = 'reaction-count';
+countLabel.textContent = count;
+
+button.append(emojiIcon, countLabel);
     button.classList.toggle(
       'active',
       currentReaction === emoji
