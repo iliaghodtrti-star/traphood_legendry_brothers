@@ -4426,8 +4426,14 @@ p_phone_number: document.getElementById('phoneNumber').value.trim()
   submit.disabled = false;
 
   if (error) {
-    showMessage(formMessage, 'ارسال درخواست انجام نشد. دوباره تلاش کنید.', 'error');
+  if (error.message.includes('TRAPHOOD_INVITE_CLOSED')) {
+    showMessage(formMessage, 'TRAPHOOD INVITE CLOSED', 'error');
+    await updateInviteAccess();
   } else {
+    showMessage(formMessage, 'ارسال درخواست انجام نشد. دوباره تلاش کنید.', 'error');
+  }
+  }
+   else {
     form.reset();
     showMessage(
       formMessage,
