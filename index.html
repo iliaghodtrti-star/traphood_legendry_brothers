@@ -3372,6 +3372,63 @@ opacity: 1;
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ===== TRAPHOOD PREMIUM REACTIONS ===== */
+
+.community-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0;
+  direction: ltr;
+}
+
+.community-reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 62px;
+  height: 39px;
+  padding: 0 12px;
+
+  background: linear-gradient(145deg, #191319, #100c10);
+  border: 1px solid #39212d;
+  border-radius: 22px;
+
+  color: #d7c4ce;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.community-reaction-btn:hover:not(:disabled) {
+  background: #291522;
+  border-color: #9c365d;
+  transform: translateY(-2px);
+}
+
+.community-reaction-btn.active {
+  background: linear-gradient(135deg, #542039, #321321);
+  border-color: #d34b7b;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(211, 75, 123, 0.2);
+}
+
+.community-reaction-btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.community-reaction-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
  
   </style>
 
