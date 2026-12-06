@@ -5013,6 +5013,51 @@ const commentsList = document.createElement('div');
 commentsList.className = 'community-comments-list';
 commentsList.hidden = true;
 
+function canDeleteComment(comment) {
+  if (!currentUser) return false;
+
+  if (isPrivileged) return true;
+
+  const isAuthor = comment.author_id === currentUser.id;
+
+  const ageInSeconds =
+    (Date.now() - new Date(comment.created_at).getTime()) / 1000;
+
+  return isAuthor && ageInSeconds >= 0 && ageInSeconds <= 60;
+}
+
+function createCommentDeleteButton(comment) {
+  if (!canDeleteComment(comment)) return null;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'حذف کامنت';
+  button.className = 'community-delete-btn';
+
+  button.addEventListener('click', async () => {
+    if (!confirm('از حذف این کامنت مطمئنی؟')) return;
+
+    button.disabled = true;
+
+    try {
+      const { error } = await supabaseClient
+        .from('community_comments')
+        .delete()
+        .eq('id', comment.id);
+
+      if (error) throw error;
+
+      await loadComments();
+
+    } catch (error) {
+      alert('حذف کامنت ناموفق بود: ' + error.message);
+      button.disabled = false;
+    }
+  });
+
+  return button;
+}
+
 async function loadComments() {
   commentsList.replaceChildren();
   commentsList.textContent = 'در حال دریافت نظرات...';
