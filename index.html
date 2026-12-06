@@ -3916,7 +3916,23 @@ if (cleanupButton) {
       }
     }
   });
-  
+  // COMMUNITY CLEANUP BUTTON
+
+document.getElementById('executeCommunityCleanup')
+  ?.addEventListener('click', async () => {
+
+    const confirmed = window.confirm(
+      'WARNING!\n\n' +
+      'You are about to clean all 5 community tables.\n' +
+      'This action cannot be undone.\n\n' +
+      'Continue?'
+    );
+
+    if (!confirmed) return;
+
+    alert('CLEANUP ENDPOINT IS NOT CONNECTED YET.');
+  });
+ 
   // DATABASE MANAGEMENT — NEW SYSTEM
 
 const databaseMessage = document.getElementById('databaseMessage');
