@@ -5227,13 +5227,24 @@ async function deleteComment(comment) {
       }
     });
 
-    item.append(
-      text,
-      date,
-      replyButton,
-      replyForm,
-      repliesList
-    );
+    
+item.append(text, date);
+
+if (canDeleteComment(comment)) {
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'DELETE';
+  deleteButton.className = 'community-delete-btn';
+
+  deleteButton.addEventListener('click', () => {
+    deleteComment(comment);
+  });
+
+  item.appendChild(deleteButton);
+}
+
+item.append(replyButton, replyForm, repliesList);
+
 
     commentsList.appendChild(item);
   });
