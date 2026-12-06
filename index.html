@@ -3343,6 +3343,36 @@ opacity: 1;
   opacity: 0.5;
   cursor: not-allowed;
 }  
+
+.community-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+  direction: ltr;
+}
+
+.community-reaction-btn {
+  background: #1b1117;
+  border: 1px solid #542238;
+  color: #eee;
+  border-radius: 20px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.community-reaction-btn.active {
+  background: #49172d;
+  border-color: #d34b7b;
+  color: #fff;
+}
+
+.community-reaction-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+ 
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5068,7 +5098,93 @@ if (
           }
         }
       }
-// ===== COMMENTS BUTTON =====
+
+// ===== POST REACTIONS =====
+
+const reactionsBox = document.createElement('div');
+reactionsBox.className = 'community-reactions';
+
+const reactionOptions = ['👍', '❤️', '😂', '😮', '😢', '🔥'];
+
+const { data: reactionRows, error: reactionError } =
+  await supabaseClient
+    .from('community_reactions')
+    .select('user_id, reaction_key')
+    .eq('target_type', 'post')
+    .eq('target_id', post.id);
+
+if (reactionError) throw reactionError;
+
+const reactionMap = new Map();
+
+(reactionRows || []).forEach(reaction => {
+  reactionMap.set(reaction.user_id, reaction.reaction_key);
+});
+
+reactionOptions.forEach(emoji => {
+  const count = (reactionRows || []).filter(
+    reaction => reaction.reaction_key === emoji
+  ).length;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'community-reaction-btn';
+  button.textContent = `${emoji} ${count}`;
+
+  const myReaction = currentUser
+    ? reactionMap.get(currentUser.id)
+    : null;
+
+  if (myReaction === emoji) {
+    button.classList.add('active');
+  }
+
+  button.disabled = !currentUser;
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+
+    try {
+      if (myReaction === emoji) {
+        const { error } = await supabaseClient
+          .from('community_reactions')
+          .delete()
+          .eq('target_type', 'post')
+          .eq('target_id', post.id)
+          .eq('user_id', currentUser.id);
+
+        if (error) throw error;
+
+      } else {
+        const { error } = await supabaseClient
+          .from('community_reactions')
+          .upsert({
+            target_type: 'post',
+            target_id: post.id,
+            user_id: currentUser.id,
+            reaction_key: emoji
+          }, {
+            onConflict: 'target_type,target_id,user_id'
+          });
+
+        if (error) throw error;
+      }
+
+      await loadCommunityPosts();
+
+    } catch (error) {
+      console.error('Reaction error:', error);
+      alert('ثبت ری‌اکشن ناموفق بود.');
+      button.disabled = false;
+    }
+  });
+
+  reactionsBox.appendChild(button);
+});
+
+card.appendChild(reactionsBox);
+
+      // ===== COMMENTS BUTTON =====
 
 const commentsSection = document.createElement('div');
 commentsSection.className = 'community-comments-section';
