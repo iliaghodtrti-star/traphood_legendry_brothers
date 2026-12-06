@@ -4897,45 +4897,159 @@ const commentsList = document.createElement('div');
 commentsList.className = 'community-comments-list';
 commentsList.hidden = true;
 
+async function loadComments() {
+  commentsList.replaceChildren();
+  commentsList.textContent = 'در حال دریافت نظرات...';
+
+  const { data, error } = await supabaseClient
+    .from('community_comments')
+    .select('id, post_id, parent_id, author_id, content, created_at')
+    .eq('post_id', post.id)
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    commentsList.textContent = 'دریافت نظرات ناموفق بود.';
+    console.error(error);
+    return;
+  }
+
+  commentsList.replaceChildren();
+
+  const mainComments = (data || []).filter(
+    comment => comment.parent_id == null
+  );
+
+  if (mainComments.length === 0) {
+    commentsList.textContent = 'هنوز نظری ثبت نشده است.';
+    return;
+  }
+
+  mainComments.forEach(comment => {
+    const item = document.createElement('div');
+    item.className = 'community-comment';
+
+    const text = document.createElement('p');
+    text.textContent = comment.content;
+
+    const date = document.createElement('small');
+    date.textContent =
+      new Date(comment.created_at).toLocaleString();
+
+    const replyButton = document.createElement('button');
+    replyButton.type = 'button';
+    replyButton.textContent = 'REPLY';
+    replyButton.className = 'community-reply-btn';
+
+    const replyForm = document.createElement('form');
+    replyForm.className = 'community-comment-form';
+    replyForm.hidden = true;
+
+    const replyInput = document.createElement('textarea');
+    replyInput.placeholder = 'Write a reply...';
+    replyInput.maxLength = 1000;
+    replyInput.required = true;
+
+    const sendButton = document.createElement('button');
+    sendButton.type = 'submit';
+    sendButton.textContent = 'SEND REPLY';
+
+    replyForm.append(replyInput, sendButton);
+
+    const repliesList = document.createElement('div');
+    repliesList.className = 'community-replies';
+
+    const replies = data.filter(
+      reply => String(reply.parent_id) === String(comment.id)
+    );
+
+    replies.forEach(reply => {
+      const replyItem = document.createElement('div');
+      replyItem.className = 'community-comment community-reply';
+
+      const quote = document.createElement('div');
+      quote.className = 'community-reply-quote';
+
+      const quoteLabel = document.createElement('small');
+      quoteLabel.textContent = '↪ Reply to';
+
+      const quoteText = document.createElement('p');
+      quoteText.textContent = comment.content;
+
+      quote.append(quoteLabel, quoteText);
+
+      const replyText = document.createElement('p');
+      replyText.textContent = reply.content;
+
+      const replyDate = document.createElement('small');
+      replyDate.textContent =
+        new Date(reply.created_at).toLocaleString();
+
+      replyItem.append(quote, replyText, replyDate);
+      repliesList.appendChild(replyItem);
+    });
+
+    replyButton.addEventListener('click', () => {
+      replyForm.hidden = !replyForm.hidden;
+    });
+
+    replyForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const body = replyInput.value.trim();
+      if (!body) return;
+
+      sendButton.disabled = true;
+
+      try {
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!userData.user) {
+          throw new Error('ابتدا وارد حساب شو.');
+        }
+
+        const { error } = await supabaseClient
+          .from('community_comments')
+          .insert({
+            post_id: post.id,
+            parent_id: comment.id,
+            author_id: userData.user.id,
+            content: body
+          });
+
+        if (error) throw error;
+
+        await loadComments();
+
+      } catch (error) {
+        alert('ارسال پاسخ ناموفق بود: ' + error.message);
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+
+    item.append(
+      text,
+      date,
+      replyButton,
+      replyForm,
+      repliesList
+    );
+
+    commentsList.appendChild(item);
+  });
+}
+
 commentsButton.addEventListener('click', async () => {
   commentsList.hidden = !commentsList.hidden;
 
   if (!commentsList.hidden) {
-    commentsList.textContent = 'در حال دریافت نظرات...';
-
-    const { data, error } = await supabaseClient
-      .from('community_comments')
-      .select('id, post_id, parent_id, author_id, content, created_at')
-      .eq('post_id', post.id)
-      .order('created_at', { ascending: true });
-
-    if (error) {
-      commentsList.textContent = 'دریافت نظرات ناموفق بود.';
-      return;
-    }
-
-    commentsList.replaceChildren();
-
-    if (!data || data.length === 0) {
-      commentsList.textContent = 'هنوز نظری ثبت نشده است.';
-      return;
-    }
-
-    data.forEach(comment => {
-      const item = document.createElement('div');
-      item.className = 'community-comment';
-
-      const text = document.createElement('p');
-      text.textContent = comment.content;
-
-      const date = document.createElement('small');
-      date.textContent = new Date(comment.created_at).toLocaleString();
-
-      item.append(text, date);
-      commentsList.appendChild(item);
-    });
+    await loadComments();
   }
 });
+
 // ===== ADD COMMENT FORM =====
 
 const commentForm = document.createElement('form');
