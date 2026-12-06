@@ -5080,6 +5080,42 @@ async function loadComments() {
     comment => comment.parent_id == null
   );
 
+function canDeleteComment(comment) {
+  if (!currentUser) return false;
+
+  if (isPrivileged) return true;
+
+  const ageInSeconds =
+    (Date.now() - new Date(comment.created_at).getTime()) / 1000;
+
+  return (
+    comment.author_id === currentUser.id &&
+    ageInSeconds >= 0 &&
+    ageInSeconds <= 60
+  );
+}
+
+async function deleteComment(comment) {
+  if (!canDeleteComment(comment)) {
+    alert('اجازه حذف این کامنت را نداری.');
+    return;
+  }
+
+  if (!confirm('از حذف این کامنت مطمئنی؟')) return;
+
+  const { error } = await supabaseClient
+    .from('community_comments')
+    .delete()
+    .eq('id', comment.id);
+
+  if (error) {
+    alert('حذف ناموفق بود: ' + error.message);
+    return;
+  }
+
+  await loadComments();
+}
+
   if (mainComments.length === 0) {
     commentsList.textContent = 'هنوز نظری ثبت نشده است.';
     return;
