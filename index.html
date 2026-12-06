@@ -5255,7 +5255,29 @@ commentBox.appendChild(commentAuthorName);
       quoteText.textContent = comment.content;
 
       quote.append(quoteLabel, quoteText);
+const replyAuthor = publicProfileMap.get(reply.author_id);
 
+const replyAuthorName = document.createElement('button');
+replyAuthorName.type = 'button';
+replyAuthorName.textContent =
+  replyAuthor?.display_name || 'TRAPHOOD MEMBER';
+
+replyAuthorName.style.cssText = `
+  background: none;
+  border: none;
+  color: #e27ca1;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+`;
+
+if (replyAuthor) {
+  replyAuthorName.addEventListener('click', () => {
+    openPublicProfile(replyAuthor);
+  });
+}
+
+replyBox.appendChild(replyAuthorName);
       const replyText = document.createElement('p');
       replyText.textContent = reply.content;
 
