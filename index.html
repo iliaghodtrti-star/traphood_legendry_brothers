@@ -4476,7 +4476,11 @@ const hostDashboard=document.getElementById('hostDashboard');
 const applicationsList=document.getElementById('applicationsList');
 const acceptedApplicationsList=document.getElementById('acceptedApplicationsList');
   const dashboardMessage=document.getElementById('dashboardMessage');
-function setHostView(isLoggedIn){hostLoginArea.hidden=isLoggedIn;hostDashboard.hidden=!isLoggedIn;}
+function setHostView(isLoggedIn){
+  document.getElementById('hostBox').hidden = !isLoggedIn;
+  hostLoginArea.hidden = true;
+  hostDashboard.hidden = !isLoggedIn;
+  }
 
 async function loadApplications(){
   if(!supabaseClient){
