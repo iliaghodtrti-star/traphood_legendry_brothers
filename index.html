@@ -6108,15 +6108,56 @@ async function loadPublicMembers() {
 const inviteLoginRequired = document.getElementById('inviteLoginRequired');
 const membershipApplicationCard = document.getElementById('membershipApplicationCard');
 
+
 async function updateInviteAccess() {
   if (!supabaseClient) return;
 
-  const { data } = await supabaseClient.auth.getSession();
-  const loggedIn = !!data.session?.user;
+  const inviteLoginRequired =
+    document.getElementById('inviteLoginRequired');
 
-  inviteLoginRequired.hidden = loggedIn;
-  membershipApplicationCard.hidden = !loggedIn;
+  const membershipApplicationCard =
+    document.getElementById('membershipApplicationCard');
+
+  let closedMessage = document.getElementById('inviteClosedMessage');
+
+  if (!closedMessage) {
+    closedMessage = document.createElement('div');
+    closedMessage.id = 'inviteClosedMessage';
+    closedMessage.className = 'card';
+    closedMessage.hidden = true;
+
+    closedMessage.innerHTML = `
+      <div class="card-top"></div>
+      <div class="card-body">
+        <h3>TRAPHOOD INVITE CLOSED</h3>
+        <p class="helper">در حال حاضر امکان ارسال درخواست عضویت وجود ندارد.</p>
+      </div>
+    `;
+
+    membershipApplicationCard.parentNode.insertBefore(
+      closedMessage,
+      membershipApplicationCard
+    );
+  }
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  const loggedIn = !!sessionData.session?.user;
+
+  const { data: isOpen, error } =
+    await supabaseClient.rpc('get_invite_status');
+
+  if (error) {
+    console.error('Invite status error:', error);
+    return;
+  }
+
+  inviteLoginRequired.hidden = loggedIn || !isOpen;
+  membershipApplicationCard.hidden = !loggedIn || !isOpen;
+  closedMessage.hidden = isOpen;
 }
+
 
 document.getElementById('openAccountFromInvite').addEventListener('click', () => {
   document.getElementById('accountCircleBtn').click();
